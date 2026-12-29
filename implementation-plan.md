@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Phase 1 đã hoàn tất. Tiếp theo là Phase 2.** [Gothic Moonlight v01](art/references/README.md) đã được duyệt. Bắt đầu dựng 3D ở Phase 3 sau khi hoàn tất logic thiệp.
+**Phase 2 đã hoàn tất. Tiếp theo là Phase 3.** [Gothic Moonlight v01](art/references/README.md) đã được duyệt. Phase 3 dùng khối tạm để kiểm tra lối đi và tương tác.
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -25,12 +25,12 @@
 
 ## Phase 2 — Dữ liệu và quy tắc mở thiệp
 
-Có thể bắt đầu với dữ liệu mẫu sau Phase 0.
+Đã kiểm tra bằng `npm test` và `npm run build`. Hai tệp kiểm thử trong [src/ecard](src/ecard/) bao phủ 846 thứ tự đọc của ba thiệp mẫu (3, 5 và 6 món), đọc lặp, mở sớm, dữ liệu lỗi và các lượt đọc độc lập.
 
-- [ ] 2.1 Định nghĩa kiểu TypeScript cho phiên bản dữ liệu, tên hai bên, lời mở đầu, danh sách cặp ID vật thể và nội dung, lời chúc cuối.
-- [ ] 2.2 Kiểm tra dữ liệu đầu vào. Từ chối ID trùng, ID lạ, nội dung rỗng và số lời nhắn ngoài khoảng 3–6. Đồng bộ ID với 1.2 trước khi tích hợp.
-- [ ] 2.3 Viết logic lưu tập ID đã đọc, mở khóa khi đọc đủ và bật sáng khi mở quà. Tách tiến độ người nhận khỏi dữ liệu chia sẻ.
-- [ ] 2.4 Tạo thiệp mẫu 3, 5 và 6 món. Kiểm thử tự động các thứ tự đọc, đọc lặp, mở quà sớm và dữ liệu lỗi. Ghi lệnh chạy test vào README.
+- [x] 2.1 Định nghĩa kiểu TypeScript cho phiên bản dữ liệu, tên hai bên, lời mở đầu, danh sách cặp ID vật thể và nội dung, lời chúc cuối.
+- [x] 2.2 Kiểm tra dữ liệu đầu vào. Từ chối ID trùng, ID lạ, nội dung rỗng và số lời nhắn ngoài khoảng 3–6. Đồng bộ ID với 1.2 trước khi tích hợp.
+- [x] 2.3 Viết logic lưu tập ID đã đọc, mở khóa khi đọc đủ và bật sáng khi mở quà. Tách tiến độ người nhận khỏi dữ liệu chia sẻ.
+- [x] 2.4 Tạo thiệp mẫu 3, 5 và 6 món. Kiểm thử tự động các thứ tự đọc, đọc lặp, mở quà sớm và dữ liệu lỗi. Ghi lệnh chạy test vào README.
 
 **Hoàn tất khi** các kiểm thử chạy độc lập với WebGL và đồ trang trí không ảnh hưởng tiến độ.
 

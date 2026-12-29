@@ -1,11 +1,12 @@
 # Halloween — Thiệp 3D tương tác
 
-nTheo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](implementation-plan.md).
+Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](implementation-plan.md).
+
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Trạng thái:** Đã có trang giới thiệu tĩnh. Cảnh 3D và chức năng gửi thiệp đang ở giai đoạn thiết kế.
+**Trạng thái:** Đã có trang giới thiệu tĩnh và logic thiệp độc lập với WebGL. Giao diện khám phá và gửi thiệp chưa được tích hợp.
 
-Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận khám phá đủ lời nhắn, cả căn nhà mới hiện rõ.**
+Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
 > Mỗi lời nhắn thắp lên một chút ánh sáng.
 
@@ -40,12 +41,12 @@ Phong cách đề xuất là Halloween ấm áp, hơi bí ẩn. Dùng hình kh�
 | --- | --- | --- |
 | Cạnh cửa vào | Bí ngô bật sáng | Lời chào Halloween |
 | Góc đọc sách | Cuốn sách tự lật trang | Câu chuyện hai người cùng nhớ |
-| Bên cửa sổ | Khung ảnh hiện dần | Một kỷ niệm và lời chú thích |
+| Trên lò sưởi | Khung ảnh hiện dần | Một kỷ niệm và lời chú thích |
 | Bàn viết | Phong thư mở ra | Điều chưa có dịp nói |
 | Bệ lò sưởi | Ngọn nến được thắp lên | Một điều ước |
 | Giữa phòng | Hộp quà | Lời chúc kết thiệp |
 
-Đề xuất cho phép **3–6 lời nhắn và một lời chúc cuối**. Ví dụ trên dùng 5 lời nhắn. Chỉ những món có nội dung mới được tính vào tiến độ. Nếu người gửi chọn 3 món, mở đủ 3 món sẽ mở khóa hộp quà.
+Thiệp có **3–6 lời nhắn và một lời chúc cuối**. Ví dụ trên dùng 5 lời nhắn. Quả cầu trên bàn viết là lựa chọn thứ sáu. Chỉ những món có nội dung mới được tính vào tiến độ. Nếu người gửi chọn 3 món, mở đủ 3 món sẽ mở khóa hộp quà.
 
 ## Điều khiển và khả năng tiếp cận
 
@@ -82,9 +83,33 @@ Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh ho�
 
 Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài theo lockfile rồi `npm run dev` để mở máy chủ Vite.
 
+- `npm test` chạy Vitest một lần trong Node.js, không cần trình duyệt hoặc WebGL.
 - `npm run typecheck` kiểm tra kiểu TypeScript.
 - `npm run build` kiểm tra kiểu và tạo bản phát hành trong `dist/`.
 - `npm run preview` phục vụ bản vừa build để kiểm tra cục bộ.
+
+## Dữ liệu và tiến độ đọc thiệp
+
+[parseCard](src/ecard/card.ts) nhận đối tượng đã giải mã từ JSON. Phiên bản 1 yêu cầu `sender`, `recipient`, `greeting`, `finalWish` và 3–6 phần tử `{ id, text }` trong `messages`. ID phải khác nhau và thuộc [sáu vật thể đã duyệt](art/references/README.md). Hàm loại khoảng trắng hai đầu và báo `TypeError` kèm tên trường khi dữ liệu sai.
+
+Ví dụ từ một mô-đun trong `src/` dùng [thiệp mẫu](src/ecard/samples.ts) và [phiên đọc](src/ecard/session.ts) riêng cho mỗi lượt.
+
+```ts
+import { sampleCards } from './ecard/samples'
+import { createSession } from './ecard/session'
+
+const session = createSession(sampleCards[3])
+session.readMessage('pumpkin') // undefined, thiệp này không gắn lời nhắn vào bí ngô
+session.readMessage('book')
+session.readMessage('book') // đọc lại, vẫn chỉ tính một món
+session.openGift() // undefined, còn thiếu hai món
+session.readMessage('letter')
+session.readMessage('candles')
+// progress.gift là 'ready', progress.roomLit vẫn là false
+const wish = session.openGift() // trả lời chúc cuối và bật sáng
+```
+
+Dùng `session.progress` để lấy ảnh chụp trạng thái hiện tại gồm `readIds`, `total`, `gift` và `roomLit`. Trạng thái quà chuyển từ `locked` sang `ready` rồi `opened`. Tiến độ chỉ tồn tại trong bộ nhớ của lượt đọc. Khi chia sẻ, chỉ dùng dữ liệu do `parseCard` trả về.
 
 ## Skill dành cho Codex
 
