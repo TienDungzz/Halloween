@@ -2,6 +2,9 @@
 
 ## 2026-12-29
 
+- Hoàn tất 5.0a theo Đảo bay v01 đã duyệt. Bóng ma mở cửa chính và bay vào phòng Gothic Moonlight. Cảnh dài 6,85 giây, hỗ trợ bỏ qua, giảm chuyển động và dùng đoạn trong phòng khi đảo tải lỗi.
+- Bổ sung model đảo bay, sáu kiểm thử và ảnh WebGL ngang, dọc. Ba GLB có tổng dung lượng 1.022.160 byte.
+- Thêm bốn [mockup Đảo bay v01](art/references/island-v01/README.md) cho cảnh bóng ma đến đảo, mở cửa và bay vào phòng.
 - Hoàn tất 5.0 với cảnh “Bước vào nhà” dài 3,5 giây, nút bỏ qua, phím Esc và hỗ trợ giảm chuyển động. Bóng ma dừng gần món có lời nhắn trước khi người nhận điều khiển.
 - Thêm tám kiểm thử cho cảnh mở đầu. Cập nhật README, lưu ba ảnh chuyển cảnh và ghi kết quả kiểm tra trong kế hoạch.
 - Dựng lại cửa sổ Gothic ở giữa phòng với bốn ô kính, ba hoa văn bốn cánh, trăng khuyết và mây nhiều lớp. Căn lại bốn vệt sáng trên sàn. Hai GLB có tổng dung lượng 563.976 byte.

@@ -407,16 +407,62 @@ dialog button {
   }
 }
 
-@media (max-aspect-ratio: 2/3) {
-  .entering #dedication {
-    position: absolute;
-    top: 10%;
-    bottom: auto;
-    font-size: 20px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .entering:not(.loading) #skip {
     display: none;
+  }
+}
+
+/* The island floats above the tree line until the camera enters the room. */
+.approaching .forest {
+  opacity: 0;
+}
+.island-sky {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 29% 30% at 1% 91%, #1c143e 38%, transparent 76%),
+    radial-gradient(ellipse 37% 31% at 100% 96%, #1a103a 44%, transparent 77%),
+    radial-gradient(ellipse 30% 21% at 18% 85%, #48317d 27%, transparent 73%),
+    radial-gradient(ellipse 32% 16% at 80% 85%, #583688 31%, transparent 75%),
+    radial-gradient(ellipse 36% 23% at 95% 72%, #744899 21%, transparent 74%),
+    radial-gradient(ellipse 39% 25% at 2% 72%, #654893 29%, transparent 77%),
+    linear-gradient(transparent 64%, #130d31 94%);
+}
+.approaching .island-sky {
+  opacity: 1;
+}
+.island-sky::before {
+  content: '';
+  position: absolute;
+  top: max(15%, 62px);
+  left: 22%;
+  font-size: min(11vw, 11vh);
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  transform: rotate(-23deg);
+  box-shadow: inset .24em -.1em #ffedb0;
+  filter: drop-shadow(0 0 .18em #ffd588a1);
+}
+@media (max-aspect-ratio: 2/3) {
+  .island-sky::before {
+    top: 24%;
+    left: 11%;
+  }
+  .entering #dedication {
+    position: fixed;
+    top: auto;
+    bottom: 4%;
+    text-shadow: 0 1px 4px #0a081a, 0 1px 9px #0a081a;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forest, .island-sky {
+    transition: opacity .42s;
+  }
+  .approaching .forest, .approaching .island-sky {
+    transition: none;
   }
 }

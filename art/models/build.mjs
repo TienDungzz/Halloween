@@ -1,3 +1,5 @@
+import { cottage, door } from './cottage.mjs'
+import { island } from './island.mjs'
 import { build } from './export.mjs'
 import { ghost } from './ghost.mjs'
 
@@ -37,4 +39,10 @@ await build('room', [
   ['rug', [0, 0, 0], rug],
   ['gift', [0, 0, 0], gift, 0.36],
   ['giftLid', [0, 0.846, 0], lid, 0.36],
+])
+
+await build('island', [
+  ['island', [0, 0, 0], island],
+  ['cottage', [0, 0, 0], cottage],
+  ['door', [-0.76, 0.2, 0], door],
 ])

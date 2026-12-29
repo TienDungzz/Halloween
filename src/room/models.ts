@@ -2,6 +2,7 @@ import { Mesh, type Material, type Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import roomUrl from '../models/room.glb?url'
+import islandUrl from '../models/island.glb?url'
 import ghostUrl from '../models/ghost.glb?url'
 
 export function releaseModels(root: Object3D) {
@@ -14,10 +15,14 @@ export function releaseModels(root: Object3D) {
   materials.forEach((material) => material.dispose())
 }
 
-export async function loadModels() {
+export async function loadModels(exterior: boolean) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-  const [room, ghost] = await Promise.all([loader.loadAsync(roomUrl), loader.loadAsync(ghostUrl)])
-  return { room: room.scene, ghost: ghost.scene }
+  const [room, ghost, island] = await Promise.all([
+    loader.loadAsync(roomUrl),
+    loader.loadAsync(ghostUrl),
+    exterior ? loader.loadAsync(islandUrl).catch(() => null) : null,
+  ])
+  return { room: room.scene, ghost: ghost.scene, island: island?.scene }
 }
 
 export function shade(root: Object3D, material: Material) {

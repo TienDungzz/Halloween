@@ -10,7 +10,7 @@ import { Motion } from './motion'
 test('the opening advances by visible time and stops at the exploration view', () => {
   const intro = new Entrance()
   expect(intro.advance(0)).toBe(0)
-  for (let i = 0; i < 35; i++) intro.advance(0.05)
+  for (let i = 0; i < 35; i++) intro.advance(entranceSeconds / 70)
   expect(intro.advance(0)).toBeCloseTo(0.5)
   expect(intro.advance(entranceSeconds)).toBe(1)
   expect(intro.advance(1)).toBe(1)

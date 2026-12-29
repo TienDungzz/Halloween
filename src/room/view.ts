@@ -10,6 +10,9 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+import { thresholdZ } from './porch'
+import { installIsland } from './island'
+import { entranceSeconds, flightSeconds, indoorOnlySeconds, roomProgress } from './entrance'
 import { arrivalPosition, placeCamera } from './camera'
 import { loadModels, releaseModels, shade } from './models'
 import { type Point } from './layout'
@@ -28,7 +31,7 @@ void main(){
 const roomShader = `
 varying vec3 tint, pos, n;
 uniform vec2 player;
-uniform float reveal, opening;
+uniform float reveal, opening, threshold;
 
 float pool(vec2 offset, vec2 radius){
   vec2 p = offset/radius;
@@ -56,6 +59,11 @@ vec3 floorColor(vec3 base, float d) {
 
 void main(){
   vec3 normal = normalize(n);
+  // Limit the room behind the exterior to the opening in the front wall.
+  if(threshold>=0. && cameraPosition.z>${thresholdZ + 0.12}) {
+    vec3 hit = mix(cameraPosition,pos,(cameraPosition.z-${thresholdZ})/(cameraPosition.z-pos.z));
+    if(abs(hit.x)>1.29 || hit.y>3.48 || hit.y<-.06) discard;
+  }
   vec3 view = normalize(cameraPosition-pos);
   float d = distance(pos.xz,player);
   float aura = (1.-smoothstep(.24,3.35,d))*(1.-smoothstep(1.,3.,pos.y));
@@ -91,6 +99,7 @@ void main(){
   rgb += vec3(.465,.242,.033)*aura*(1.-.55*reveal)*smoothstep(.08,.78,d);
   if(tint.r>.99 && tint.g>.84 && pos.z>3.) rgb+=vec3(.51,.39,.022);
   if(pos.y>.08 && pos.y<1.4 && pos.z>2.76 && pos.x>1.25) rgb+=vec3(.2,.05,.0);
+  rgb=mix(rgb,vec3(1.,.71,.21),max(0.,threshold));
   gl_FragColor=vec4(rgb,1.);
 }`
 
@@ -101,11 +110,17 @@ void main(){
   float edge=pow(1.-abs(dot(normal,normalize(cameraPosition-pos))),2.);
   float folds=dot(normal,normalize(vec3(-.4,.32,.7)));
   vec3 fabric=tint*(.91+.13*folds)+vec3(.145,.084,.039)*(1.-smoothstep(.38,1.5,pos.y));
+  float outdoor=smoothstep(3.6,5.1,pos.z);
+  fabric*=mix(vec3(1.),vec3(.93,.87,.98)+.17*folds,outdoor);
   gl_FragColor=vec4(fabric+vec3(.23,.24,.33)*edge,1.);
 }`
 
-async function sceneObjects() {
-  const { room, ghost } = await loadModels()
+async function sceneObjects(exterior: boolean) {
+  const { room, ghost, island } = await loadModels(exterior)
+  const scene = new Scene()
+  scene.add(room, ghost)
+  let porch = island && installIsland(scene, island, ghost, vertexShader)
+  const threshold = { value: -1 }
   const player = new Vector2()
   const reveal = { value: 0 }
   const opening = { value: 0 }
@@ -115,19 +130,35 @@ async function sceneObjects() {
     new ShaderMaterial({
       ...settings,
       fragmentShader: roomShader,
-      uniforms: { player: { value: player }, reveal, opening },
+      uniforms: { player: { value: player }, reveal, opening, threshold },
     }),
   )
   shade(ghost, new ShaderMaterial({ ...settings, fragmentShader: ghostShader }))
-  return { player, reveal, opening, room, ghost }
+  const duration = porch ? entranceSeconds : indoorOnlySeconds
+  function fly(camera: PerspectiveCamera, progress: number) {
+    const t = progress * duration
+    if (porch && t < flightSeconds) {
+      threshold.value = porch.draw(camera, t)
+      room.visible = threshold.value >= 0
+      player.set(ghost.position.x, ghost.position.z)
+      opening.value = 1
+      return -1
+    }
+    if (porch) {
+      porch.dispose()
+      porch = undefined
+      room.visible = true
+      threshold.value = -1
+    }
+    return roomProgress(progress, duration)
+  }
+  return { player, reveal, opening, room, ghost, scene, fly, duration }
 }
 
-export async function makeView(canvas: HTMLCanvasElement) {
-  const { player, reveal, opening, room, ghost } = await sceneObjects()
+export async function makeView(canvas: HTMLCanvasElement, exterior = true) {
+  const { player, reveal, opening, room, ghost, scene, fly, duration } = await sceneObjects(exterior)
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
-  const scene = new Scene()
   const camera = new PerspectiveCamera(27, 1, 0.1, 120)
-  scene.add(room, ghost)
   const lid = room.getObjectByName('giftLid')!
   const flames = room.getObjectByName('flames')!
   const fire = room.getObjectByName('fire')!
@@ -144,6 +175,8 @@ export async function makeView(canvas: HTMLCanvasElement) {
     camera.updateProjectionMatrix()
   }
   function draw(end: Point, lit: boolean, dt: number, t: number, progress = 1) {
+    progress = fly(camera, progress)
+    if (progress < 0) return renderer.render(scene, camera)
     const p = arrivalPosition(end, progress)
     opening.value = 1 - MathUtils.smoothstep(progress, 0.18, 0.65)
     reveal.value = Math.min(1, reveal.value + (lit ? dt * 1.2 : 0))
@@ -170,5 +203,5 @@ export async function makeView(canvas: HTMLCanvasElement) {
     releaseModels(scene)
     renderer.dispose()
   }
-  return { resize, draw, project, pick, dispose }
+  return { resize, draw, project, pick, dispose, duration }
 }

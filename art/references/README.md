@@ -2,6 +2,8 @@
 
 **Đã duyệt ngày 2026-12-29** — Người dùng xác nhận [Gothic Moonlight v01, mockup 03](room-v01-gothic.png) cùng sáu món dưới đây. Hộp quà chỉ chứa lời chúc cuối.
 
+**Ngoại cảnh đã duyệt ngày 2026-12-29** — [Đảo bay v01](island-v01/README.md) gồm ba khung chuyển cảnh và một bố cục dọc cho điện thoại.
+
 ## Bố cục và vùng tương tác
 
 Mở [bản duyệt 2D](gothic-v01/review.html) trong trình duyệt để chuyển giữa bản đồ, cảnh tối và cảnh sáng. Số trên bản đồ dùng để tra cứu, người nhận tự chọn thứ tự.

@@ -8,31 +8,41 @@ Cảnh dựng theo [mockup 03 đã duyệt](../references/README.md). Hai ảnh 
 
 Đối chiếu với [cảnh sáng tham chiếu](../references/gothic-v01/lit.png), vòm trăng nằm trên trục giữa thảm và cửa, kệ ở trái, lò sưởi ở phải. Hai cửa sổ bên và sàn vát góc theo [mockup gốc](../references/room-v01-gothic.png). Mô hình giản lược hoa văn, vân gỗ và bóng đổ để giữ dung lượng nhỏ. Ánh sáng, vân gỗ và bóng tiếp xúc do [shader](../../src/room/view.ts) tạo nên khi chạy web.
 
+## Ngoại cảnh Đảo bay v01
+
+[Cảnh mở đầu đã duyệt](../references/island-v01/README.md) dùng [địa hình và đồ sân](island.mjs) cùng [ngôi nhà và cửa](cottage.mjs). So với mockup, [ảnh chụp WebGL](../renders/island-wide.jpg) có đá góc cạnh hơn, ít chi tiết trên mái và mây giản lược. Trăng, dơi và mây nền nằm ngoài GLB.
+
+[Chuyển động](../../src/room/porch.ts) dùng cùng camera và bóng ma với nội thất. GLB ngoại cảnh được phóng 1,55 lần và dịch đến (0, −0,31, 5,3) để ngưỡng cửa ngang sàn. Cửa xoay quanh bản lề trái. [Shader](../../src/room/island.ts) tạo ánh sáng qua cửa. Sau 4,6 giây hoặc khi bỏ qua, trang giải phóng ngoại cảnh và hai tay tạm của bóng ma.
+
 ## Tạo và kiểm tra
 
-Hai tệp GLB đã có sẵn trong [src/models](../../src/models/). Sau `npm ci`, dùng Node.js để thực hiện các bước sau khi thay đổi thiết kế.
+Ba tệp GLB đã có sẵn trong [src/models](../../src/models/). Sau `npm ci`, dùng Node.js để thực hiện các bước sau khi thay đổi thiết kế.
 
-1. Sửa hình học trong [house.mjs](house.mjs), [moon-window.mjs](moon-window.mjs), [furniture.mjs](furniture.mjs), [keepsakes.mjs](keepsakes.mjs) hoặc [ghost.mjs](ghost.mjs). [build.mjs](build.mjs) đặt vị trí và góc xoay từng node. Các chi tiết cùng node được gộp thành một mesh.
-2. Chạy `npm run models` để dựng lại bằng Three.js và xuất qua glTF Transform. [Trình xuất](export.mjs) kiểm tra GLB gốc, chỉ giữ bản nén Meshopt nếu nhỏ hơn, rồi thử tải bằng GLTFLoader trước khi ghi đè hai tệp.
+1. Sửa hình học trong [house.mjs](house.mjs), [moon-window.mjs](moon-window.mjs), [furniture.mjs](furniture.mjs), [keepsakes.mjs](keepsakes.mjs), [island.mjs](island.mjs), [cottage.mjs](cottage.mjs) hoặc [ghost.mjs](ghost.mjs). [build.mjs](build.mjs) đặt vị trí và góc xoay từng node. Các chi tiết cùng node được gộp thành một mesh.
+2. Chạy `npm run models` để dựng lại bằng Three.js và xuất qua glTF Transform. [Trình xuất](export.mjs) kiểm tra GLB gốc, chỉ giữ bản nén Meshopt nếu nhỏ hơn, rồi thử tải bằng GLTFLoader trước khi ghi đè các tệp.
 3. Chạy `npm run check:models` để kiểm tra các tệp trên đĩa và tổng dung lượng. Khronos glTF Validator kiểm tra cấu trúc. GLTFLoader cùng MeshoptDecoder giải mã để kiểm tra tên node, hình học, chỉ số đỉnh, pháp tuyến và màu.
 4. Khi di chuyển đồ vật, cập nhật [vùng va chạm và điểm tiếp cận](../../src/room/layout.ts), vị trí vùng sáng trong shader nếu cần, rồi chạy `npm test` và `npm run build`. Commit cả mã dựng và GLB tương ứng.
 
-| Tệp | Phân bổ tối đa dự kiến | Gốc (byte) | Sau nén (byte) | Tam giác |
-| --- | ---: | ---: | ---: | ---: |
-| room.glb | 4.850.000 | 1.395.800 | 543.504 | 28.521 |
-| ghost.glb | 150.000 | 42.252 | 20.472 | 1.632 |
-| **Tổng** | **5.000.000** | **1.438.052** | **563.976** | **30.153** |
+| Tệp | Gốc (byte) | Sau nén (byte) | Tam giác |
+| --- | ---: | ---: | ---: |
+| room.glb | 1.395.800 | 543.504 | 28.521 |
+| ghost.glb | 42.252 | 20.472 | 1.632 |
+| island.glb | 1.091.756 | 458.184 | 31.028 |
+| **Tổng** | **2.529.808** | **1.022.160** | **61.181** |
 
-Mỗi GLB dùng chung một vật liệu và lưu màu tại đỉnh (`COLOR_0`). Cảnh dùng 19 lệnh vẽ mỗi khung hình, không tải texture. Chỉ hai GLB được đưa vào bản build từ bộ tài nguyên này. Các ảnh đối chiếu và mã dựng nằm ngoài gói web.
+Mỗi GLB dùng chung một vật liệu và lưu màu tại đỉnh (`COLOR_0`). Tổng giới hạn là 5.000.000 byte. Sau cảnh mở đầu, phòng và bóng ma dùng 19 lệnh vẽ mỗi khung hình, không tải texture. Các ảnh đối chiếu và mã dựng nằm ngoài gói web.
 
 ## Tọa độ và tương tác
 
 Quy ước một đơn vị tương ứng một mét trong cảnh cách điệu. Gốc phòng nằm giữa mặt sàn. Trục +X hướng sang phải, +Y lên trên, +Z về cửa vào. Kích thước tính theo hộp bao dọc trục thế giới sau khi xoay, làm tròn tới 0,01. Tọa độ gốc là vị trí node khi vừa tải xong.
 
-`ghost` thuộc ghost.glb, có gốc cục bộ ở giữa thân và được đặt lơ lửng quanh Y = 1 lúc chạy. Các node còn lại thuộc room.glb. Sáu ID lời nhắn trùng tên node `pumpkin`, `letter`, `crystal`, `book`, `painting`, `candles`. Chọn `flames` tương đương chọn `candles`. Chọn `giftLid` tương đương chọn `gift`, chỉ dành cho lời chúc cuối. Nắp hộp, lửa lò và lửa nến chuyển động độc lập.
+`ghost` thuộc ghost.glb, có gốc cục bộ ở giữa thân và được đặt lơ lửng quanh Y = 1 lúc chạy. Ba node `island`, `cottage`, `door` thuộc island.glb. Các node còn lại thuộc room.glb. Sáu ID lời nhắn trùng tên node `pumpkin`, `letter`, `crystal`, `book`, `painting`, `candles`. Chọn `flames` tương đương chọn `candles`. Chọn `giftLid` tương đương chọn `gift`, chỉ dành cho lời chúc cuối. Nắp hộp, lửa lò và lửa nến chuyển động độc lập.
 
 | Node | Kích thước X × Y × Z | Gốc X, Y, Z |
 | --- | --- | --- |
+| `island` | 9.38 × 6.59 × 7.92 | 0, 0, 0 |
+| `cottage` | 6.44 × 8.12 × 5.86 | 0, 0, 0 |
+| `door` | 1.54 × 2.12 × 0.42 | −0.76, 0.2, 0 |
 | `ghost` | 1.33 × 1.31 × 1.40 | 0, 0, 0 |
 | `floor` | 11.91 × 0.59 × 9.89 | 0, 0, 0 |
 | `walls` | 12.19 × 6.94 × 8.25 | 0, 0, 0 |

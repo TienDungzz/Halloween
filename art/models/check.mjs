@@ -38,7 +38,7 @@ export async function check(file, bytes) {
   const start = performance.now()
   const { scene } = await loader.parseAsync(new Uint8Array(bytes).buffer, '')
   console.log(file, 'load + decode:', (performance.now() - start).toFixed(2), 'ms')
-  const parts = file === 'room' ? roomParts : ['ghost']
+  const parts = file === 'room' ? roomParts : file === 'island' ? ['island', 'cottage', 'door'] : ['ghost']
   assert.deepEqual(scene.children.map((node) => node.name).sort(), parts.slice().sort())
   let triangles = 0
   for (const node of scene.children) {
@@ -70,7 +70,7 @@ export async function check(file, bytes) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   let total = 0,
     triangles = 0
-  for (const file of ['ghost', 'room']) {
+  for (const file of ['ghost', 'room', 'island']) {
     const bytes = await readFile(new URL('../../src/models/' + file + '.glb', import.meta.url))
     total += bytes.length
     triangles += await check(file, bytes)

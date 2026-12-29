@@ -2,7 +2,7 @@ import { sampleCards } from './ecard/samples'
 import { createSession } from './ecard/session'
 import { sky } from './night'
 import { distance, targets, type TargetId } from './room/layout'
-import { Entrance, firstStop } from './room/entrance'
+import { Entrance, firstStop, entranceSeconds, doorOpenSeconds } from './room/entrance'
 import { Motion } from './room/motion'
 import type { makeView } from './room/view'
 
@@ -197,7 +197,11 @@ function start(view: View) {
     last = now
     if (entering) {
       if (reducedMotion.matches) entrance.finish()
-      const fraction = entrance.advance(delta)
+      const fraction = entrance.advance(delta, view.duration)
+      document.body.classList.toggle(
+        'approaching',
+        view.duration === entranceSeconds && fraction * view.duration < doorOpenSeconds,
+      )
       elapsed += dt
       view.draw(motion.position, false, dt, elapsed, fraction)
       if (fraction === 1) {
@@ -290,7 +294,7 @@ async function init() {
   try {
     const { makeView } = await import('./room/view')
     if (controller.signal.aborted) return
-    const view = await makeView(canvas)
+    const view = await makeView(canvas, !reducedMotion.matches)
     if (controller.signal.aborted) return view.dispose()
     document.body.classList.remove('loading')
     dispose = start(view)

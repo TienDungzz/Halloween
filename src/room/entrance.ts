@@ -1,7 +1,17 @@
 import type { MessageId } from '../ecard/card'
 import { clearLine, distance, spawn, targets, type Point } from './layout'
 
-export const entranceSeconds = 3.5
+export const doorOpenSeconds = 3.58
+export const flightSeconds = 4.6
+export const insideSeconds = 2.25
+export const entranceSeconds = flightSeconds + insideSeconds
+
+export const indoorOnlySeconds = 3.5
+
+export function roomProgress(progress: number, duration: number) {
+  if (duration === indoorOnlySeconds || progress === 1) return progress
+  return Math.max(0, (progress * duration - flightSeconds) / insideSeconds)
+}
 
 // Follow the shortest direct glide from the threshold. Never cross a solid prop.
 export function firstStop(ids: readonly MessageId[]) {
@@ -24,8 +34,8 @@ export class Entrance {
     this.seconds = entranceSeconds
   }
 
-  advance(seconds: number) {
-    this.seconds = Math.min(entranceSeconds, this.seconds + seconds)
-    return this.seconds / entranceSeconds
+  advance(seconds: number, duration = entranceSeconds) {
+    this.seconds = Math.min(duration, this.seconds + seconds)
+    return this.seconds / duration
   }
 }

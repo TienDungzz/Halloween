@@ -10,9 +10,10 @@ const bytes = await readFile('src/models/room.glb')
 const { scene } = await loader.parseAsync(new Uint8Array(bytes).buffer, '')
 scene.updateMatrixWorld(true)
 
-test('the two shipped GLBs stay within the combined budget', async () => {
+test('the three shipped GLBs stay within the combined budget', async () => {
   const ghost = await readFile('src/models/ghost.glb')
-  expect(ghost.length + bytes.length).toBeLessThanOrEqual(5_000_000)
+  const island = await readFile('src/models/island.glb')
+  expect(ghost.length + bytes.length + island.length).toBeLessThanOrEqual(5_000_000)
   const model = await loader.parseAsync(new Uint8Array(ghost).buffer, '')
   expect(model.scene.getObjectByName('ghost').isMesh).toBe(true)
 })
@@ -36,4 +37,18 @@ test.each(Object.keys(targets))('a ray from the initial camera reaches %s', (id)
   const ray = new Raycaster(origin, center.sub(origin).normalize())
   const hit = ray.intersectObjects(scene.children, false)[0].object.name
   expect(hit === 'giftLid' ? 'gift' : hit).toBe(id)
+})
+
+test('the left hinge opens inward and clears the view into the room', async () => {
+  const island = await readFile('src/models/island.glb')
+  const { scene } = await loader.parseAsync(new Uint8Array(island).buffer, '')
+  const door = scene.getObjectByName('door')
+  expect(door.position.toArray()).toEqual([-0.76, 0.2, 0])
+  const ray = new Raycaster(new Vector3(0, 1.25, 4), new Vector3(0, 0, -1))
+  scene.updateMatrixWorld()
+  expect(ray.intersectObjects(scene.children)[0].object.name).toBe('door')
+  door.rotation.y = Math.PI * 0.515
+  scene.updateMatrixWorld()
+  expect(door.localToWorld(new Vector3(1.27, 0.89, 0.226)).z).toBeLessThan(-1)
+  expect(ray.intersectObjects(scene.children)).toHaveLength(0)
 })

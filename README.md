@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Bản chơi thử** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Cảnh “Bước vào nhà” bắt đầu ở cửa sổ trăng rồi chuyển sang góc nhìn từ trên cao. Xem [cửa sổ mới và thông số hai model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
+**Bản chơi thử** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -30,7 +30,7 @@ Phong cách đề xuất là Halloween ấm áp, hơi bí ẩn. Dùng hình kh�
 
 ### Người nhận
 
-1. **Bước vào nhà.** Camera đi từ cửa sổ tối vào căn phòng. Bóng ma xuất hiện cạnh món đồ đầu tiên để người nhận có thể tìm thấy lời nhắn trong khoảng 5–10 giây.
+1. **Bước vào nhà.** Bóng ma bay theo lối đá, đẩy cửa đỏ và vào căn phòng tối. Camera đi theo qua ngưỡng cửa rồi nâng lên khi bóng ma dừng cạnh món đồ đầu tiên để người nhận có thể tìm thấy lời nhắn trong khoảng 5–10 giây.
 2. **Tự khám phá.** Camera nhìn nghiêng từ trên cao và đi theo bóng ma. Người nhận tự chọn hướng đi. Vật ở gần hiện rõ, vật ở rìa vùng sáng chỉ còn đường nét. Xa hơn là bóng tối với vài đốm sáng gợi ý.
 3. **Đọc lời nhắn.** Khi đến gần, người nhận có thể mở món đồ. Món đã mở giữ một quầng sáng nhỏ làm dấu. Mở lại cho phép đọc lại mà không tăng tiến độ.
 4. **Mở quà cuối.** Khi đã đọc đủ các lời nhắn, hộp quà trên thảm mở khóa. Khi người nhận mở hộp, ánh sáng lan từ bóng ma ra khắp phòng. Camera lùi ra để thấy căn nhà sáng đèn và lời chúc cuối của người gửi.
@@ -69,7 +69,7 @@ Dự án dùng Vite, TypeScript và Three.js với mô hình GLB. Các con số 
 
 Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh hoặc ghi âm cá nhân cần ngân sách riêng nếu hỗ trợ tải lên.
 
-Hai model phòng và bóng ma có tổng dung lượng **563.976 byte** sau nén Meshopt. Cảnh dùng màu tại đỉnh và shader cho ánh sáng, không tải ảnh texture. Xem [số đo và quy trình dựng lại GLB](art/models/README.md).
+Ba model đảo bay, phòng và bóng ma có tổng dung lượng **1.022.160 byte** sau nén Meshopt. Cảnh dùng màu tại đỉnh và shader cho ánh sáng, không tải ảnh texture. Xem [số đo và quy trình dựng lại GLB](art/models/README.md).
 
 ## Những điều cần kiểm chứng bằng bản mẫu
 
@@ -84,7 +84,7 @@ Hai model phòng và bóng ma có tổng dung lượng **563.976 byte** sau nén
 Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài theo lockfile rồi `npm run dev` để mở máy chủ Vite.
 
 - `npm test` chạy Vitest một lần trong Node.js, không cần trình duyệt hoặc WebGL.
-- `npm run models` tạo lại hai GLB từ mã dựng trong [art/models](art/models/README.md).
+- `npm run models` tạo lại ba GLB từ mã dựng trong [art/models](art/models/README.md).
 - `npm run check:models` tải lại GLB, kiểm tra hình học, tên node và giới hạn 5 MB.
 - `npm run typecheck` kiểm tra kiểu TypeScript.
 - `npm run build` kiểm tra kiểu và tạo bản phát hành trong `dist/`.
@@ -92,11 +92,13 @@ Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài the
 
 ## Chơi thử Gothic Moonlight
 
-Mở trang gốc sau khi chạy `npm run dev`. Cảnh mở đầu dài 3,5 giây sau khi tải xong phòng. Chọn **Bỏ qua** hoặc nhấn **Esc** để khám phá ngay. Nếu thiết bị bật giảm chuyển động, trang tự bỏ qua cảnh này.
+Mở trang gốc sau khi chạy `npm run dev`. Cảnh mở đầu dài 6,85 giây sau khi tải xong. Chọn **Bỏ qua** hoặc nhấn **Esc** để khám phá ngay. Nếu thiết bị bật giảm chuyển động, trang bỏ qua cảnh mở đầu và không tải đảo bay. Nếu riêng đảo bay tải lỗi, camera bắt đầu ở cửa sổ trăng và chuyển sang khám phá sau 3,5 giây.
 
-| Cửa sổ trăng | Bóng ma xuất hiện | Bắt đầu khám phá |
+| Đến đảo bay | Đẩy cửa | Vào phòng |
 | --- | --- | --- |
-| ![Cận cảnh cửa sổ](art/renders/entrance-window.jpg) | ![Camera nâng lên](art/renders/entrance-ghost.jpg) | ![Bóng ma gần bàn viết](art/renders/entrance-play.jpg) |
+| ![Ngôi nhà giữa trời đêm](art/renders/island-wide.jpg) | ![Bóng ma đẩy cửa đỏ](art/renders/island-door.jpg) | ![Vòm kính sau cửa](art/renders/island-threshold.jpg) |
+
+Xem [khung dọc trên điện thoại](art/renders/island-phone.jpg) và [góc nhìn khi bắt đầu khám phá](art/renders/entrance-play.jpg).
 
 Dùng đường dẫn dưới đây để đổi thiệp mẫu. Tải lại trang sẽ bắt đầu lượt mới. Bóng ma dừng gần phong thư ở mẫu 3 món và cạnh bí ngô ở mẫu 5 hoặc 6 món. Chọn nút tên món hoặc nhấn **E** để đọc, hoặc tự đi tìm món khác.
 
