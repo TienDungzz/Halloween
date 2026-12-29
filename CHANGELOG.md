@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Dùng chung nền trời đêm với trăng khuyết, sao, dơi, sương tím và rừng thông cho đảo bay và căn phòng. Giữ nền cố định khi cửa mở và khi chọn **Bỏ qua**.
+
 - Giữ toàn cảnh đảo bay đến khi người xem chọn **Vào nhà**, chạm vào cảnh hoặc nhấn Enter hay Space. Dừng vẽ lại khi chờ để tiết kiệm tài nguyên. Vẫn có thể bỏ qua ngay và dùng chế độ giảm chuyển động.
 
 - Hoàn tất 5.0a theo Đảo bay v01 đã duyệt. Bóng ma mở cửa chính và bay vào phòng Gothic Moonlight. Cảnh dài 6,85 giây, hỗ trợ bỏ qua, giảm chuyển động và dùng đoạn trong phòng khi đảo tải lỗi.

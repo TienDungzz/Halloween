@@ -24,7 +24,6 @@ export function sky() {
     content += `<path transform="translate(${x} ${y}) rotate(${angle}) scale(${k})" fill="#090821"
       d="M0 16 Q-8 0 -18 7 Q-23 -4 -34 1 Q-38 -13 -51 -17 Q-24 -22 -6 -6 L-5 -14 L0 -9 L6 -14 L7 -6 Q24 -22 51 -17 Q38 -13 34 1 Q23 -4 18 7 Q8 0 0 16"/>`
   }
-  content += '<g class="forest">'
   for (let layer = 0; layer < 3; layer++) {
     const y = 705 + layer * 94
     const color = ['#221840', '#140f2e', '#09091d'][layer]
@@ -37,5 +36,5 @@ export function sky() {
     }
   }
   document.querySelector('.night')!.innerHTML =
-    `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${content}</g></svg><div class="island-sky"></div>`
+    `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${content}</svg>`
 }

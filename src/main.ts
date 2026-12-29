@@ -2,7 +2,7 @@ import { sampleCards } from './ecard/samples'
 import { createSession } from './ecard/session'
 import { sky } from './night'
 import { distance, targets, type TargetId } from './room/layout'
-import { Entrance, firstStop, entranceSeconds, doorOpenSeconds } from './room/entrance'
+import { Entrance, firstStop } from './room/entrance'
 import { Motion } from './room/motion'
 import type { makeView } from './room/view'
 
@@ -229,10 +229,6 @@ function start(view: View) {
     last = now
     if (entering) {
       const fraction = entrance.advance(delta, view.duration)
-      document.body.classList.toggle(
-        'approaching',
-        view.duration === entranceSeconds && fraction * view.duration < doorOpenSeconds,
-      )
       elapsed += dt
       view.draw(motion.position, false, dt, elapsed, fraction)
       if (fraction === 1) {

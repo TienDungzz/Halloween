@@ -10,7 +10,7 @@ Cảnh dựng theo [mockup 03 đã duyệt](../references/README.md). Hai ảnh 
 
 ## Ngoại cảnh Đảo bay v01
 
-[Cảnh mở đầu đã duyệt](../references/island-v01/README.md) dùng [địa hình và đồ sân](island.mjs) cùng [ngôi nhà và cửa](cottage.mjs). So với mockup, [ảnh chụp WebGL](../renders/island-wide.jpg) có đá góc cạnh hơn, ít chi tiết trên mái và mây giản lược. Trăng, dơi và mây nền nằm ngoài GLB.
+[Cảnh mở đầu đã duyệt](../references/island-v01/README.md) dùng [địa hình và đồ sân](island.mjs) cùng [ngôi nhà và cửa](cottage.mjs). So với mockup, [ảnh chụp WebGL](../renders/island-wide.jpg) có đá góc cạnh hơn, ít chi tiết trên mái và mây giản lược. Đảo bay và căn phòng dùng chung [nền trời sao, dơi và rừng thông](../../src/night.ts). Trăng khuyết và sương tím được vẽ bằng [CSS](../../src/style.css).
 
 [Chuyển động](../../src/room/porch.ts) dùng cùng camera và bóng ma với nội thất. GLB ngoại cảnh được phóng 1,55 lần và dịch đến (0, −0,31, 5,3) để ngưỡng cửa ngang sàn. Cửa xoay quanh bản lề trái. [Shader](../../src/room/island.ts) tạo ánh sáng qua cửa. Sau 4,6 giây hoặc khi bỏ qua, trang giải phóng ngoại cảnh và hai tay tạm của bóng ma.
 
