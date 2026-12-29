@@ -1,5 +1,7 @@
 import { sampleCards } from './ecard/samples'
 import { createSession } from './ecard/session'
+import { letter, reader } from './ecard/reader'
+import { Finale, Guidance } from './room/discovery'
 import { sky } from './night'
 import { distance, targets, type TargetId } from './room/layout'
 import { Entrance, firstStop } from './room/entrance'
@@ -17,7 +19,9 @@ const dialog = document.querySelector('dialog')!
 const buttons = document.querySelector('#actions')!
 const markers = document.querySelector('#markers')!
 const hint = document.querySelector('#hint')!
-const size = new URLSearchParams(location.search).get('sample')
+const quick = document.querySelector<HTMLButtonElement>('#quick')!
+const params = new URLSearchParams(location.search)
+const size = params.get('sample')
 const card = sampleCards[size === '5' ? 5 : size === '6' ? 6 : 3]
 const session = createSession(card)
 const motion = new Motion()
@@ -28,11 +32,25 @@ const options = { signal: controller.signal }
 let progress = session.progress
 let lastActions = ''
 
-function show(title: string, note: string) {
-  motion.stop()
-  document.querySelector('#title')!.textContent = title
-  document.querySelector('#note')!.textContent = note
-  dialog.showModal()
+const show = reader(dialog, controller.signal)
+const guide = new Guidance()
+const finale = new Finale()
+let remaining: TargetId[] = []
+let giftTrigger: HTMLElement | null = null
+
+function revealing() {
+  return progress.roomLit && finale.progress < 1
+}
+
+function updateGuide(delta: number) {
+  const id = guide.advance(delta, motion.position, remaining)
+  if (!id) return
+  pins.get(id)?.classList.add('guided')
+  hint.textContent = '✦  Tìm ' + targets[id].name.toLowerCase() + ' đang sáng'
+}
+
+function presentWish(trigger: HTMLElement | null) {
+  show('Gửi ' + card.recipient, card.finalWish + '\n\n— ' + card.sender, trigger, true)
 }
 
 function refresh() {
@@ -42,8 +60,12 @@ function refresh() {
     active.push('gift')
     addPin('gift')
   }
+  guide.reset()
+  remaining = active.filter((id) => !isRead(id))
   for (const [id, button] of pins) {
+    button.classList.remove('guided')
     button.classList.toggle('read', isRead(id))
+    button.setAttribute('aria-description', isRead(id) ? 'Đã đọc. Chọn để đọc lại.' : 'Chưa mở')
   }
   hint.textContent = progress.roomLit
     ? '✦  Chọn dấu ✓ để đọc lại'
@@ -54,14 +76,26 @@ function refresh() {
         : '✦  Chọn ánh sao để đọc lời nhắn'
 }
 
-function interact(id: TargetId) {
+function interact(id: TargetId, trigger = pins.get(id)) {
+  if (dialog.open || revealing()) return
+  const rereading = isRead(id)
   const text = id === 'gift' ? session.openGift() : session.readMessage(id)
   if (!text) return
-  refresh()
-  show(id === 'gift' ? 'Gửi ' + card.recipient : targets[id].name, text)
+  motion.stop()
+  if (!rereading) refresh()
+  if (id !== 'gift') {
+    show(targets[id].name, text, trigger ?? null)
+  } else if (rereading) {
+    presentWish(trigger ?? null)
+  } else {
+    giftTrigger = trigger ?? null
+    document.body.classList.add('celebrating')
+    hint.textContent = '✦  Căn phòng đang sáng lên…'
+  }
 }
 
 function select(id: TargetId) {
+  if (dialog.open || revealing()) return
   if (motion.near(id)) interact(id)
   else motion.go(targets[id].approach, id)
 }
@@ -97,13 +131,17 @@ function updateActions() {
   const key = ids.join()
   if (key === lastActions) return
   lastActions = key
+  const existing = new Map(Array.from(buttons.querySelectorAll('button'), (b) => [b.dataset.id, b]))
+  const focused = document.activeElement
   buttons.replaceChildren()
   ids.forEach((id, i) => {
-    const button = document.createElement('button')
+    const button = existing.get(id) ?? document.createElement('button')
+    button.dataset.id = id
     button.textContent = targets[id].name
     button.classList.toggle('primary', i === 0)
-    button.onclick = () => interact(id)
+    button.onclick = () => interact(id, button)
     buttons.append(button)
+    if (button === focused) button.focus({ preventScroll: true })
   })
 }
 
@@ -111,11 +149,11 @@ function bindInput(view: View) {
   window.addEventListener(
     'keydown',
     (event) => {
-      if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return
+      if (dialog.open || revealing() || event.altKey || event.ctrlKey || event.metaKey) return
       if (motion.key(event.code, true)) event.preventDefault()
       if (event.code === 'KeyE' && !event.repeat) {
         const id = nearby()[0]
-        if (id) interact(id)
+        if (id) interact(id, buttons.querySelector<HTMLButtonElement>('.primary') ?? pins.get(id))
       }
     },
     options,
@@ -125,6 +163,7 @@ function bindInput(view: View) {
   canvas.addEventListener(
     'click',
     (event) => {
+      if (dialog.open || revealing()) return
       const { name, point } = view.pick(event.offsetX, event.offsetY)
       const id = active.find((item) => item === name)
       if (id) return select(id)
@@ -184,7 +223,7 @@ function prepareEntrance(resume: () => void) {
   window.addEventListener(
     'keydown',
     (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return
+      if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return
       if (event.key === 'Escape') finish()
       if (event.target === document.body && (event.key === 'Enter' || event.key === ' ')) play()
     },
@@ -204,16 +243,32 @@ function beginExploration(view: View) {
   if (restore) buttons.querySelector('button')?.focus({ preventScroll: true })
 }
 
-function playFrame(view: View, dt: number, elapsed: number, dirty: boolean) {
+function playFrame(view: View, delta: number, elapsed: number, dirty: boolean) {
   const { x, z } = motion.position
-  const arrived = dialog.open ? undefined : motion.update(dt)
+  const arrived = revealing() ? undefined : motion.update(delta)
   if (arrived) interact(arrived)
   const changed = x !== motion.position.x || z !== motion.position.z
-  view.draw(motion.position, progress.roomLit, dt, elapsed)
-  if (changed || dirty || arrived) {
+  const animating = revealing()
+  if (!arrived && !animating) updateGuide(delta)
+  const complete = finale.advance(arrived ? 0 : delta, progress.roomLit, reducedMotion.matches)
+  view.remember(progress.readIds)
+  view.draw(motion.position, finale.progress, reducedMotion.matches ? 0 : elapsed)
+  if (changed || dirty || arrived || animating) {
     updateActions()
     positionPins(view)
   }
+  if (complete) {
+    document.body.classList.remove('celebrating')
+    hint.textContent = '✦  Chọn dấu ✓ để đọc lại'
+    presentWish(giftTrigger)
+    giftTrigger = null
+  }
+}
+
+function entranceFrame(view: View, delta: number, elapsed: number) {
+  const fraction = entrance.advance(delta, view.duration)
+  view.draw(motion.position, 0, elapsed, fraction)
+  return fraction === 1
 }
 
 function start(view: View) {
@@ -225,23 +280,20 @@ function start(view: View) {
   const inputs = prepareEntrance(resume)
   function draw(now: number) {
     const delta = last ? (now - last) / 1000 : 0
-    const dt = Math.min(0.1, delta)
+    if (dialog.open) return
     last = now
+    elapsed += Math.min(0.1, delta)
     if (entering) {
-      const fraction = entrance.advance(delta, view.duration)
-      elapsed += dt
-      view.draw(motion.position, false, dt, elapsed, fraction)
-      if (fraction === 1) {
+      if (entranceFrame(view, delta, elapsed)) {
         inputs?.abort()
         entering = false
         beginExploration(view)
       }
-    } else if (!dialog.open || progress.roomLit || dirty) {
-      elapsed += dt
-      playFrame(view, dt, elapsed, dirty)
+    } else {
+      playFrame(view, delta, elapsed, dirty)
     }
     dirty = false
-    if (!entrance.waiting) frame = requestAnimationFrame(draw)
+    if (!entrance.waiting && !dialog.open) frame = requestAnimationFrame(draw)
   }
   function resume() {
     cancelAnimationFrame(frame)
@@ -252,8 +304,14 @@ function start(view: View) {
   const invalidate = () => {
     dirty = true
   }
-  dialog.addEventListener('beforetoggle', invalidate, options)
-  dialog.addEventListener('close', invalidate, options)
+  dialog.addEventListener(
+    'close',
+    () => {
+      invalidate()
+      resume()
+    },
+    options,
+  )
   const observer = new ResizeObserver(() => {
     view.resize()
     if (entrance.waiting) resume()
@@ -275,33 +333,46 @@ function start(view: View) {
 
 sky()
 document.querySelector('#dedication')!.textContent = 'Gửi ' + card.recipient + '  ✦  Từ ' + card.sender
-document
-  .querySelector('#help')!
-  .addEventListener(
-    'click',
-    () =>
-      show(
-        'Gửi ' + card.recipient,
-        card.greeting +
-          '\n\nChạm vào sàn để di chuyển hoặc chọn một ngôi sao để tự bay tới món đồ. Bạn cũng có thể dùng phím mũi tên và nhấn E khi đến gần.\n\nĐọc đủ lời nhắn để mở hộp quà trên thảm.\n— ' +
-          card.sender,
-      ),
-    options,
-  )
+quick.addEventListener(
+  'click',
+  () => {
+    if (revealing()) return
+    motion.stop()
+    show('Đọc nhanh', letter(card), quick)
+  },
+  options,
+)
+
+const help = document.querySelector<HTMLButtonElement>('#help')!
+help.addEventListener(
+  'click',
+  () => {
+    if (revealing()) return
+    motion.stop()
+    show(
+      'Gửi ' + card.recipient,
+      card.greeting +
+        '\n\nChạm vào sàn để di chuyển hoặc chọn một ngôi sao để tự bay tới món đồ. Bạn cũng có thể dùng phím mũi tên và nhấn E khi đến gần.\n\nĐọc đủ lời nhắn để mở hộp quà trên thảm.\n— ' +
+        card.sender,
+      help,
+    )
+  },
+  options,
+)
 
 function showText(reason: string) {
+  if (dialog.open) dialog.close()
   document.body.classList.remove('entering', 'loading', 'waiting')
   document.body.classList.add('fallback')
   document.querySelector('#count')!.textContent = String(card.messages.length)
   hint.textContent = reason
-  document.querySelector('main')!.textContent = [
-    card.greeting,
-    ...card.messages.map((m) => m.text),
-    card.finalWish,
-  ].join('\n\n')
+  const main = document.querySelector('main')!
+  main.replaceChildren(letter(card))
+  main.tabIndex = 0
 }
 
 async function init() {
+  if (params.get('mode') === 'read') return showText('Đọc nhanh')
   if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) {
     return showText('Trình duyệt chưa hỗ trợ WebGL 2')
   }

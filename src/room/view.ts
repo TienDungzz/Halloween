@@ -1,4 +1,5 @@
 import {
+  Box3,
   DoubleSide,
   MathUtils,
   PerspectiveCamera,
@@ -10,6 +11,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+import { messageIds, type MessageId } from '../ecard/card'
 import { thresholdZ } from './porch'
 import { installIsland } from './island'
 import { entranceSeconds, flightSeconds, indoorOnlySeconds, roomProgress } from './entrance'
@@ -31,6 +33,18 @@ void main(){
 const roomShader = `
 varying vec3 tint, pos, n;
 uniform vec2 player;
+uniform vec3 memories[${messageIds.length}];
+uniform int memoryCount;
+
+float remembered(){
+  float glow = 0.;
+  for (int i = 0; i < ${messageIds.length}; i++) {
+    if(i >= memoryCount) break;
+    vec3 offset = pos - memories[i];
+    glow = max(glow, 1. - smoothstep(.015,.85,dot(offset,offset)));
+  }
+  return glow;
+}
 uniform float reveal, opening, threshold;
 
 float pool(vec2 offset, vec2 radius){
@@ -38,7 +52,7 @@ float pool(vec2 offset, vec2 radius){
   return exp(-dot(p,p));
 }
 
-vec3 floorColor(vec3 base, float d) {
+vec3 floorColor(vec3 base, float d, float wave) {
   vec2 p = pos.xz;
   float grain = sin(p.y*176.+sin(p.x*2.8+p.y*35.)*2.) * sin(p.y*57.+p.x);
   float occlusion = .55*pool(p-vec2(0,.08),vec2(.99,.88))
@@ -53,7 +67,7 @@ vec3 floorColor(vec3 base, float d) {
   float column = smoothstep(.046,.103,abs(mod(ray.x+.42,.84)-.42));
   float moonbeam = column*(1.-smoothstep(1.55,1.7,abs(ray.x)))*smoothstep(1.12,3.9,-p.y);
   float fire = pool(p-vec2(3.74,-2.68),vec2(.68,1.41));
-  base += reveal*(vec3(.24,.36,.57)*moonbeam+vec3(.8,.4,.015)*fire);
+  base += wave*(vec3(.24,.36,.57)*moonbeam+vec3(.8,.4,.015)*fire);
   return base*(.46+.54*smoothstep(.09,.66,d));
 }
 
@@ -67,7 +81,11 @@ void main(){
   vec3 view = normalize(cameraPosition-pos);
   float d = distance(pos.xz,player);
   float aura = (1.-smoothstep(.24,3.35,d))*(1.-smoothstep(1.,3.,pos.y));
-  float visible = max(aura,reveal);
+  // The farthest corner is under 15 units from any reachable position.
+  float radius = 17. * reveal;
+  float wave = 1. - smoothstep(radius-2., radius, d);
+  float memory = wave < 1. ? remembered() * (1.-wave) : 0.;
+  float visible = max(max(aura,wave),.56*memory);
   float moon = distance(pos,vec3(0.,2.78,-4.12));
   float fire = distance(pos,vec3(4.,.87,-2.89));
   float wick = distance(pos,vec3(4.53,2.54,-3.47));
@@ -85,7 +103,7 @@ void main(){
   else if(pos.z < -4. && tint.g>.84) rgb += vec3(.24,.35,.4);
   if(pos.z < -3.9 && pos.y>4.) rgb+=vec3(.106,.056,.073)*smoothstep(4.,6.4,pos.y);
   if(tint.r>.84 && tint.g>.51 && tint.b<.62) rgb+=vec3(.33,.15,.03)*(.33+key+rim);
-  if(pos.y<.07) rgb = floorColor(rgb,d);
+  if(pos.y<.07) rgb = floorColor(rgb,d,wave);
   float sheen = pow(max(0.,dot(normal,normalize(view+vec3(-.53,.54,.08)))),22.);
   rgb += vec3(1.,.86,.67)*sheen*.32*smoothstep(.1,.47,pos.y);
   rgb *= 1.-.31*smoothstep(3.6,5.65,abs(pos.x))*(1.-smoothstep(0.,.7,pos.y));
@@ -96,7 +114,8 @@ void main(){
   // The opening lights only the window. Full room lighting stays tied to the gift.
   dim += opening * sky * vec3(.31,.48,.47) * rgb;
   rgb = mix(dim, rgb, visible);
-  rgb += vec3(.465,.242,.033)*aura*(1.-.55*reveal)*smoothstep(.08,.78,d);
+  rgb += vec3(.43,.23,.05) * (memory + 2. * wave * (1.-wave));
+  rgb += vec3(.465,.242,.033)*aura*(1.-.55*wave)*smoothstep(.08,.78,d);
   if(tint.r>.99 && tint.g>.84 && pos.z>3.) rgb+=vec3(.51,.39,.022);
   if(pos.y>.08 && pos.y<1.4 && pos.z>2.76 && pos.x>1.25) rgb+=vec3(.2,.05,.0);
   rgb=mix(rgb,vec3(1.,.71,.21),max(0.,threshold));
@@ -121,6 +140,15 @@ async function sceneObjects(exterior: boolean) {
   scene.add(room, ghost)
   let porch = island && installIsland(scene, island, ghost, vertexShader)
   const threshold = { value: -1 }
+  const memories = messageIds.map(() => new Vector3())
+  const memoryCount = { value: 0 }
+  function remember(ids: readonly MessageId[]) {
+    while (memoryCount.value < ids.length) {
+      const index = memoryCount.value++
+      const item = room.getObjectByName(ids[index])!
+      new Box3().setFromObject(item).getCenter(memories[index])
+    }
+  }
   const player = new Vector2()
   const reveal = { value: 0 }
   const opening = { value: 0 }
@@ -130,7 +158,14 @@ async function sceneObjects(exterior: boolean) {
     new ShaderMaterial({
       ...settings,
       fragmentShader: roomShader,
-      uniforms: { player: { value: player }, reveal, opening, threshold },
+      uniforms: {
+        player: { value: player },
+        reveal,
+        opening,
+        threshold,
+        memories: { value: memories },
+        memoryCount,
+      },
     }),
   )
   shade(ghost, new ShaderMaterial({ ...settings, fragmentShader: ghostShader }))
@@ -152,11 +187,12 @@ async function sceneObjects(exterior: boolean) {
     }
     return roomProgress(progress, duration)
   }
-  return { player, reveal, opening, room, ghost, scene, fly, duration }
+  return { player, reveal, opening, room, ghost, scene, fly, duration, remember }
 }
 
 export async function makeView(canvas: HTMLCanvasElement, exterior = true) {
-  const { player, reveal, opening, room, ghost, scene, fly, duration } = await sceneObjects(exterior)
+  const { player, reveal, opening, room, ghost, scene, fly, duration, remember } =
+    await sceneObjects(exterior)
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   const camera = new PerspectiveCamera(27, 1, 0.1, 120)
   const lid = room.getObjectByName('giftLid')!
@@ -174,19 +210,20 @@ export async function makeView(canvas: HTMLCanvasElement, exterior = true) {
     camera.aspect = width / height
     camera.updateProjectionMatrix()
   }
-  function draw(end: Point, lit: boolean, dt: number, t: number, progress = 1) {
+  function draw(end: Point, light: number, t: number, progress = 1) {
     progress = fly(camera, progress)
     if (progress < 0) return renderer.render(scene, camera)
     const p = arrivalPosition(end, progress)
     opening.value = 1 - MathUtils.smoothstep(progress, 0.18, 0.65)
-    reveal.value = Math.min(1, reveal.value + (lit ? dt * 1.2 : 0))
+    reveal.value = light
+    const lift = MathUtils.smoothstep(light, 0, 0.35)
     player.set(p.x, p.z)
-    lid.position.y = 0.846 + reveal.value * 0.52
-    lid.rotation.z = reveal.value * -0.23
+    lid.position.y = 0.846 + lift * 0.52
+    lid.rotation.z = lift * -0.23
     flames.scale.y = 1 + 0.013 * Math.sin(t * 7)
     fire.scale.y = 1 + 0.04 * Math.sin(t * 9)
     ghost.position.set(p.x, 1 + 0.065 * Math.sin(t * 3), p.z)
-    placeCamera(camera, p, progress)
+    placeCamera(camera, p, progress, light)
     renderer.render(scene, camera)
   }
   function project(point: [number, number, number]) {
@@ -203,5 +240,5 @@ export async function makeView(canvas: HTMLCanvasElement, exterior = true) {
     releaseModels(scene)
     renderer.dispose()
   }
-  return { resize, draw, project, pick, dispose, duration }
+  return { resize, draw, project, pick, dispose, duration, remember }
 }

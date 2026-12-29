@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Bản chơi thử** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
+**Bản chơi thử sau Phase 5** — Bạn có thể khám phá phòng Gothic Moonlight bằng bóng ma hoặc chọn **Đọc nhanh** ngay trên đảo bay. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -52,8 +52,8 @@ Thiệp có **3–6 lời nhắn và một lời chúc cuối**. Ví dụ trên 
 
 - **Máy tính** — Di chuyển bằng WASD, phím mũi tên hoặc nhấp vào sàn. Nhấn E hoặc nhấp vào món đồ để mở.
 - **Điện thoại** — Chạm vào sàn để di chuyển, chạm vào món đồ để đọc. Camera tự theo nhân vật.
-- **Khi mất phương hướng** — Sau khoảng 15–20 giây chưa tìm được món tiếp theo, một đốm sáng gợi hướng đến món chưa mở.
-- **Đọc nhanh** — Có lựa chọn đọc toàn bộ nội dung thiệp dưới dạng văn bản mà không cần điều khiển bóng ma.
+- **Khi mất phương hướng** — Sau 16 giây khám phá mà chưa đọc thêm lời nhắn, ngôi sao trên món chưa mở gần nhất sẽ sáng lên. Khi chỉ còn hộp quà, ngôi sao chỉ đến hộp quà.
+- **Đọc nhanh** — Xem toàn bộ thiệp, kể cả lời chúc cuối, mà vẫn giữ nguyên tiến độ khám phá. Đóng thiệp để quay lại cảnh đang xem.
 
 ## Công nghệ và ngân sách tải
 
@@ -107,12 +107,19 @@ Dùng đường dẫn dưới đây để đổi thiệp mẫu. Tải lại tran
 | `/` hoặc `/?sample=3` | Phong thư, cuốn sách và nến. Bí ngô chỉ để trang trí. |
 | `/?sample=5` | Thêm bí ngô và tranh |
 | `/?sample=6` | Đủ sáu món, gồm cả quả cầu trên bàn |
+| `/?mode=read&sample=6` | Đọc thẳng thiệp sáu món bằng HTML, bỏ qua tải cảnh 3D |
 
 - **Bàn phím** — Di chuyển bằng WASD hoặc phím mũi tên. Khi tên món hiện ở dưới cảnh, nhấn E. Nhấn Esc để đóng lời nhắn.
 - **Chuột và cảm ứng** — Chọn một ngôi sao để bóng ma tự đi đến vật thể và đọc lời nhắn, hoặc chọn điểm trống trên sàn để di chuyển. Chọn dấu ✓ để đọc lại.
 - Đọc đủ lời nhắn theo thứ tự bất kỳ, sau đó mở hộp quà giữa thảm để thắp sáng phòng. Nút ? hiển thị lời mở đầu và hướng dẫn.
 
-Khi WebGL 2 không khả dụng hoặc model tải lỗi, trang hiển thị nội dung thiệp dưới dạng văn bản.
+Mỗi món đã đọc giữ lại một quầng sáng nhỏ. Khi mở quà lần đầu, ánh sáng lan từ bóng ma đến lò sưởi và cửa sổ. Camera lùi lại để thấy cả phòng trước khi lời chúc hiện ra sau 2,2 giây. Nếu bật giảm chuyển động hoặc mở lại hộp quà, bạn thấy lời chúc ngay.
+
+| Gợi ý sau 16 giây | Mở quà | Sau khi đọc lời chúc |
+| --- | --- | --- |
+| ![Ngôi sao sáng trên phong thư](art/renders/phase-5-hint.jpg) | ![Ánh sáng lan từ bóng ma](art/renders/phase-5-wave.jpg) | ![Cả phòng dưới ánh trăng](art/renders/phase-5-lit.jpg) |
+
+Khi WebGL 2 không khả dụng hoặc tệp phòng hay bóng ma tải lỗi, trang tự hiện bản HTML gồm lời mở đầu, từng lời nhắn, lời chúc cuối và tên người gửi.
 
 ## Dữ liệu và tiến độ đọc thiệp
 

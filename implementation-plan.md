@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Đang thực hiện Phase 5. Đã hoàn tất 5.0 và 5.0a, tiếp theo là 5.1.** Phòng [Gothic Moonlight v01](art/references/README.md) và ngoại cảnh [Đảo bay v01](art/references/island-v01/README.md) dùng ba [model GLB](art/models/README.md).
+**Đã hoàn tất Phase 5. Tiếp theo là 6.1, chọn cách lưu và chia sẻ thiệp.** Phòng [Gothic Moonlight v01](art/references/README.md) và ngoại cảnh [Đảo bay v01](art/references/island-v01/README.md) dùng ba [model GLB](art/models/README.md).
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -77,10 +77,10 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 
 - [x] 5.0 Bổ sung cảnh “Bước vào nhà” trước khi khám phá. Camera bắt đầu ở cận cảnh cửa sổ tối, đi vào phòng rồi chuyển sang góc nghiêng từ trên cao theo bóng ma. Kiểm tra chuyển cảnh trên khung dọc và ngang, hỗ trợ bỏ qua và giảm chuyển động. Thử mục tiêu tìm món đầu trong 5–10 giây kể cả khi bí ngô không có lời nhắn.
 - [x] 5.0a Mở rộng cảnh mở đầu theo [Đảo bay v01 đã duyệt](art/references/island-v01/README.md). Theo bóng ma đến nhà, mở cửa và qua ngưỡng cửa trước khi vào cảnh trong phòng. Chờ người xem chọn **Vào nhà** trước khi bắt đầu. Giữ thao tác bỏ qua và chế độ giảm chuyển động.
-- [ ] 5.1 Tạo vùng sáng di chuyển theo bóng ma. Giữ dấu sáng nhỏ ở món đã đọc và gợi hướng sau 15–20 giây không có tiến triển.
-- [ ] 5.2 Hiển thị lời nhắn dưới dạng văn bản an toàn. Hỗ trợ đóng, đọc lại, khôi phục tiêu điểm và tránh thao tác xuyên qua hộp thoại.
-- [ ] 5.3 Khi mở quà, lan ánh sáng từ bóng ma, bật lò sưởi và ánh trăng, lùi camera và hiện lời chúc. Hỗ trợ giảm chuyển động.
-- [ ] 5.4 Cung cấp chế độ đọc nhanh bằng HTML từ đầu, kể cả khi WebGL không khả dụng hoặc GLB tải lỗi.
+- [x] 5.1 Tạo vùng sáng di chuyển theo bóng ma. Giữ dấu sáng nhỏ ở món đã đọc và gợi hướng sau 15–20 giây không có tiến triển.
+- [x] 5.2 Hiển thị lời nhắn dưới dạng văn bản an toàn. Hỗ trợ đóng, đọc lại, khôi phục tiêu điểm và tránh thao tác xuyên qua hộp thoại.
+- [x] 5.3 Khi mở quà, lan ánh sáng từ bóng ma, bật lò sưởi và ánh trăng, lùi camera và hiện lời chúc. Hỗ trợ giảm chuyển động.
+- [x] 5.4 Cung cấp chế độ đọc nhanh bằng HTML từ đầu, kể cả khi WebGL không khả dụng hoặc GLB tải lỗi.
 
 **Hoàn tất khi** cảnh chỉ sáng toàn bộ sau khi mở quà, đọc lại không tăng tiến độ và mọi nội dung vẫn đọc được khi tắt WebGL.
 
@@ -100,6 +100,14 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 - `npm run check:models` đạt với 1.022.160 byte cho ba GLB. `npm test` đạt 63/63. Kiểm tra thêm bản lề, đường bay, khung hình và tính liên tục của camera. `npm run build` thành công.
 - Chromium dùng SwiftShader trên Vite preview tải khoảng 1,20 MB. Cùng cách đo với 5.0, mẫu 3 món mở phong thư sau 8,8 giây ở 960×660 và 9,5 giây ở 390×844. Mẫu 6 món mở bí ngô sau 9,7 giây ở 844×390. Đây là số đo tự động trên máy đám mây. Chưa đo trên điện thoại thật.
 - Bỏ qua bằng chạm, Esc, Tab rồi Enter và bật giảm chuyển động giữa cảnh đều đưa tới món đầu. Đã thử xoay màn hình và tải lại. Bật giảm chuyển động từ đầu không tải đảo. Chặn riêng tệp đảo vẫn xem được cảnh trong phòng và đọc thiệp. Tắt WebGL vẫn có bản văn bản.
+
+### Kết quả kiểm tra 5.1–5.4
+
+- **5.1** — [Gợi ý phong thư](art/renders/phase-5-hint.jpg) sau 16 giây khám phá. Thời gian đọc hộp thoại được loại khỏi bộ đếm. Mỗi món đã đọc giữ một quầng sáng. Khi đọc đủ, gợi ý chuyển sang hộp quà.
+- **5.2** — Thử phím E, Esc, chạm, đọc lại và xoay màn hình khi đang đọc. Hộp thoại chặn thao tác với phòng và trả tiêu điểm về nút đã dùng. Đọc lại giữ nguyên tiến độ.
+- **5.3** — [Mở quà](art/renders/phase-5-wave.jpg) rồi [ngắm phòng](art/renders/phase-5-lit.jpg). Mẫu ba món ở 960×660 chạy hoạt cảnh 2,2 giây. Mẫu sáu món ở 390×844 với giảm chuyển động hiện lời chúc ngay. Mở lại quà giữ nguyên phòng sáng.
+- **5.4** — [Đọc nhanh trên màn hình dọc](art/renders/phase-5-reader.jpg) dùng cùng nội dung với bản HTML khi tắt WebGL hoặc khi chặn riêng GLB phòng hay bóng ma. Thử ở 390×844 và 844×390, cuộn được đến chữ ký. Chặn riêng GLB đảo vẫn cho phép vào phòng.
+- `npm test` đạt 75/75. `npm run build` và `npm run check:models` thành công. Ba GLB giữ nguyên 1.022.160 byte và 61.181 tam giác. Trên Vite preview, Chromium dùng SwiftShader tải khoảng 1,21 MB cho lượt 3D mới và 13 kB với `?mode=read`. Bản HTML không yêu cầu GLB. Kích thước tải lấy từ Performance API. Cần đo hiệu năng trên điện thoại thật ở Phase 7.
 
 ## Phase 6 — Tạo thiệp và chia sẻ
 

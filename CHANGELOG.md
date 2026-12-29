@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+- Hoàn tất Phase 5. Món đã đọc giữ một quầng sáng. Sau 16 giây chưa có tiến triển, ngôi sao gợi ý món tiếp theo. Mở quà lần đầu làm sáng dần cả phòng và lùi camera trước khi hiện lời chúc. Hỗ trợ giảm chuyển động.
+- Thêm **Đọc nhanh** từ màn hình đầu và đường dẫn `?mode=read` để đọc toàn bộ thiệp bằng HTML. Tự hiện bản này khi thiếu WebGL 2 hoặc khi phòng hay bóng ma tải lỗi. Hộp thoại giữ tiến độ khi đọc lại, chặn thao tác với cảnh và trả tiêu điểm khi đóng.
+- Cập nhật hướng dẫn chơi, ảnh minh họa và kết quả kiểm tra các mục 5.1–5.4 trong kế hoạch triển khai.
+
 - Dùng chung nền trời đêm với trăng khuyết, sao, dơi, sương tím và rừng thông cho đảo bay và căn phòng. Giữ nền cố định khi cửa mở và khi chọn **Bỏ qua**.
 
 - Giữ toàn cảnh đảo bay đến khi người xem chọn **Vào nhà**, chạm vào cảnh hoặc nhấn Enter hay Space. Dừng vẽ lại khi chờ để tiết kiệm tài nguyên. Vẫn có thể bỏ qua ngay và dùng chế độ giảm chuyển động.
