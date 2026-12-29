@@ -20,3 +20,8 @@
 - Khi thay đổi dự án, ghi tóm tắt nội dung đã thực hiện vào `CHANGELOG.md` trong cùng đợt thay đổi.
 - Dùng tiêu đề `## YYYY-MM-DD` theo ngày thực hiện, xếp ngày mới nhất ở trên. Nếu đã có mục cùng ngày, thêm thay đổi mới vào đầu mục đó.
 - Phân biệt thay đổi tài liệu với tính năng đã triển khai.
+
+## Duyệt cảnh trước khi dựng 3D
+
+- Trước khi dựng mô hình 3D, kiểm tra trạng thái và phiên bản mockup trong [art/references/README.md](art/references/README.md).
+- Chỉ dựng theo phiên bản người dùng đã xác nhận. Khi chưa chốt, giới hạn công việc tạo hình ở ảnh tham khảo, sơ đồ và mockup 2D.

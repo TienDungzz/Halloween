@@ -1,5 +1,6 @@
 # Halloween — Thiệp 3D tương tác
 
+nTheo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](implementation-plan.md).
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
 **Trạng thái:** Đã có trang giới thiệu tĩnh. Cảnh 3D và chức năng gửi thiệp đang ở giai đoạn thiết kế.
@@ -9,6 +10,8 @@ Người gửi giấu những lời nhắn dành cho người thân trong một 
 > Mỗi lời nhắn thắp lên một chút ánh sáng.
 
 ## Phạm vi đề xuất cho bản đầu
+
+Xem [bố cục nháp và trạng thái duyệt mockup](art/references/README.md) trước khi dựng mô hình 3D.
 
 Dùng **một căn phòng duy nhất** trong căn nhà nhỏ kiểu mô hình thu nhỏ (diorama). Các góc phòng có dấu hiệu riêng để người nhận dễ định hướng trong bóng tối. Một phòng cũng cho phép camera thu trọn mọi món đồ ở cảnh kết và giúp giới hạn dung lượng tải trên điện thoại.
 

@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+- Thêm [kế hoạch triển khai](implementation-plan.md) với đầu việc, phụ thuộc và tiêu chí hoàn thành từng giai đoạn.
+- Bổ sung sáu ảnh tham chiếu Gothic Moonlight trong `art/references/gothic-v01/`.
+- Thêm ba mockup 2D v01 vào `art/references/`, mỗi bản gồm cảnh tối và cảnh sáng để duyệt.
+- Thêm [bố cục nháp và tiêu chí duyệt mockup](art/references/README.md). Yêu cầu người dùng chốt cảnh trước khi dựng mô hình 3D.
 - Thêm 6 skill Codex trong `.agents/skills/` và hướng dẫn sử dụng trong README.
 - Thiết lập npm, Vite, TypeScript và Three.js, cấu hình nhập GLB và thêm trang giới thiệu tĩnh.
 - Thêm `AGENTS.md` với quy tắc kiểm tra nhánh trước khi commit, giới hạn 60 dòng mỗi hàm và hướng dẫn cập nhật nhật ký.
