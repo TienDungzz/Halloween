@@ -1,0 +1,97 @@
+# Halloween — Thiệp 3D tương tác
+
+**Tên ý tưởng đề xuất:** A Little Haunted Home
+
+**Trạng thái:** Đã có trang giới thiệu tĩnh. Cảnh 3D và chức năng gửi thiệp đang ở giai đoạn thiết kế.
+
+Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận khám phá đủ lời nhắn, cả căn nhà mới hiện rõ.**
+
+> Mỗi lời nhắn thắp lên một chút ánh sáng.
+
+## Phạm vi đề xuất cho bản đầu
+
+Dùng **một căn phòng duy nhất** trong căn nhà nhỏ kiểu mô hình thu nhỏ (diorama). Các góc phòng có dấu hiệu riêng để người nhận dễ định hướng trong bóng tối. Một phòng cũng cho phép camera thu trọn mọi món đồ ở cảnh kết và giúp giới hạn dung lượng tải trên điện thoại.
+
+Phương án nhà có vài phòng thông nhau vẫn còn mở. Có thể thử phương án này nếu một phòng chưa tạo đủ cảm giác khám phá.
+
+Phong cách đề xuất là Halloween ấm áp, hơi bí ẩn. Dùng hình khối đơn giản, sàn gỗ, bóng tối tím than và ánh trăng xanh. Ánh nến vàng cam dần thay đổi cảm giác của căn phòng. Tránh hù dọa bất ngờ, đếm ngược và điều kiện thua.
+
+## Từ lúc viết thiệp đến khi mở quà
+
+### Người gửi
+
+1. Nhập tên người nhận, lời mở đầu và lời chúc cuối.
+2. Chọn các món đồ trong phòng và viết một lời nhắn cho từng món. Nên viết sao cho người nhận có thể đọc theo bất kỳ thứ tự nào.
+3. Xem thử thiệp từ góc nhìn của người nhận rồi chia sẻ đường dẫn.
+
+### Người nhận
+
+1. **Bước vào nhà.** Camera đi từ cửa sổ tối vào căn phòng. Bóng ma xuất hiện cạnh món đồ đầu tiên để người nhận có thể tìm thấy lời nhắn trong khoảng 5–10 giây.
+2. **Tự khám phá.** Camera nhìn nghiêng từ trên cao và đi theo bóng ma. Người nhận tự chọn hướng đi. Vật ở gần hiện rõ, vật ở rìa vùng sáng chỉ còn đường nét. Xa hơn là bóng tối với vài đốm sáng gợi ý.
+3. **Đọc lời nhắn.** Khi đến gần, người nhận có thể mở món đồ. Món đã mở giữ một quầng sáng nhỏ làm dấu. Mở lại cho phép đọc lại mà không tăng tiến độ.
+4. **Mở quà cuối.** Khi đã đọc đủ các lời nhắn, hộp quà trên thảm mở khóa. Khi người nhận mở hộp, ánh sáng lan từ bóng ma ra khắp phòng. Camera lùi ra để thấy căn nhà sáng đèn và lời chúc cuối của người gửi.
+
+### Ví dụ bố trí một thiệp
+
+| Vị trí | Món đồ | Điều người gửi muốn kể |
+| --- | --- | --- |
+| Cạnh cửa vào | Bí ngô bật sáng | Lời chào Halloween |
+| Góc đọc sách | Cuốn sách tự lật trang | Câu chuyện hai người cùng nhớ |
+| Bên cửa sổ | Khung ảnh hiện dần | Một kỷ niệm và lời chú thích |
+| Bàn viết | Phong thư mở ra | Điều chưa có dịp nói |
+| Bệ lò sưởi | Ngọn nến được thắp lên | Một điều ước |
+| Giữa phòng | Hộp quà | Lời chúc kết thiệp |
+
+Đề xuất cho phép **3–6 lời nhắn và một lời chúc cuối**. Ví dụ trên dùng 5 lời nhắn. Chỉ những món có nội dung mới được tính vào tiến độ. Nếu người gửi chọn 3 món, mở đủ 3 món sẽ mở khóa hộp quà.
+
+## Điều khiển và khả năng tiếp cận
+
+- **Máy tính** — Di chuyển bằng WASD, phím mũi tên hoặc nhấp vào sàn. Nhấn E hoặc nhấp vào món đồ để mở.
+- **Điện thoại** — Chạm vào sàn để di chuyển, chạm vào món đồ để đọc. Camera tự theo nhân vật.
+- **Khi mất phương hướng** — Sau khoảng 15–20 giây chưa tìm được món tiếp theo, một đốm sáng gợi hướng đến món chưa mở.
+- **Đọc nhanh** — Có lựa chọn đọc toàn bộ nội dung thiệp dưới dạng văn bản mà không cần điều khiển bóng ma.
+
+## Công nghệ và ngân sách tải
+
+Dự án dùng Vite, TypeScript và Three.js với mô hình GLB. Các con số dưới đây là **mục tiêu cần kiểm chứng trên thiết bị thật**, chưa phải kết quả đo.
+
+| Hạng mục | Mục tiêu |
+| --- | ---: |
+| Dữ liệu cần tải trước khi có thể điều khiển | 2–4 MB |
+| Tổng tệp GLB, gồm cả texture nhúng | Tối đa 5 MB |
+| Toàn bộ tài nguyên cơ bản, gồm mã, model, texture và âm thanh | Tối đa 8 MB |
+| Tốc độ khung hình trên điện thoại | Từ 30 FPS |
+| Thời lượng khám phá thông thường | 2–3 phút |
+
+Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh hoặc ghi âm cá nhân cần ngân sách riêng nếu hỗ trợ tải lên.
+
+Ưu tiên dùng lại model nến, sách và bí ngô. Có thể dựng sàn và tường bằng hình học đơn giản trong Three.js. Thử vật liệu phát sáng cho nến và ánh sáng tính sẵn cho cảnh kết để giảm số nguồn sáng động. Đo cả cảnh tối lẫn lúc cả phòng sáng đèn.
+
+## Những điều cần kiểm chứng bằng bản mẫu
+
+- Người lần đầu mở thiệp có tìm được món đầu tiên mà không cần hướng dẫn dài không?
+- Vùng sáng có đủ để định hướng trên màn hình nhỏ mà vẫn giữ bí mật về toàn cảnh không?
+- Với thiệp có 3 hoặc 6 lời nhắn, người nhận có mở được hộp quà theo mọi thứ tự khám phá không?
+- Một phòng có đủ thú vị trong 2–3 phút hay cần thêm phòng thứ hai?
+- Người nhận có thể đọc lại lời chúc và dùng chế độ đọc nhanh ngay cả khi không điều khiển được nhân vật không?
+
+## Phát triển cục bộ
+
+Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài theo lockfile rồi `npm run dev` để mở máy chủ Vite.
+
+- `npm run typecheck` kiểm tra kiểu TypeScript.
+- `npm run build` kiểm tra kiểu và tạo bản phát hành trong `dist/`.
+- `npm run preview` phục vụ bản vừa build để kiểm tra cục bộ.
+
+## Skill dành cho Codex
+
+Chỉ đọc hướng dẫn liên quan đến nhiệm vụ hiện tại.
+
+| Skill | Phạm vi |
+| --- | --- |
+| [threejs-development](.agents/skills/threejs-development/SKILL.md) | Kiến trúc và vòng đời cảnh |
+| [threejs-performance](.agents/skills/threejs-performance/SKILL.md) | Đo và tối ưu hiệu năng |
+| [glb-optimization](.agents/skills/glb-optimization/SKILL.md) | Model và texture |
+| [lighting-and-shaders](.agents/skills/lighting-and-shaders/SKILL.md) | Vùng sáng và cảnh kết |
+| [ecard-interaction](.agents/skills/ecard-interaction/SKILL.md) | Điều khiển và tiến trình đọc thiệp |
+| [testing-validation](.agents/skills/testing-validation/SKILL.md) | Kiểm tra và bàn giao |
