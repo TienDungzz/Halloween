@@ -73,8 +73,9 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 
 ## Phase 5 — Ánh sáng và trải nghiệm người nhận
 
-Cần cảnh đã tích hợp ở Phase 4.
+Đã chỉnh [vòm cửa sổ giữa](art/models/README.md) sau Phase 4. Bản hiện tại mở thẳng vào góc khám phá.
 
+- [ ] 5.0 Bổ sung cảnh “Bước vào nhà” trước khi khám phá. Camera bắt đầu ở cận cảnh cửa sổ tối, đi vào phòng rồi chuyển sang góc nghiêng từ trên cao theo bóng ma. Kiểm tra chuyển cảnh trên khung dọc và ngang, hỗ trợ bỏ qua và giảm chuyển động. Thử mục tiêu tìm món đầu trong 5–10 giây kể cả khi bí ngô không có lời nhắn.
 - [ ] 5.1 Tạo vùng sáng di chuyển theo bóng ma. Giữ dấu sáng nhỏ ở món đã đọc và gợi hướng sau 15–20 giây không có tiến triển.
 - [ ] 5.2 Hiển thị lời nhắn dưới dạng văn bản an toàn. Hỗ trợ đóng, đọc lại, khôi phục tiêu điểm và tránh thao tác xuyên qua hộp thoại.
 - [ ] 5.3 Khi mở quà, lan ánh sáng từ bóng ma, bật lò sưởi và ánh trăng, lùi camera và hiện lời chúc. Hỗ trợ giảm chuyển động.

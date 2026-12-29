@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Trạng thái Phase 4** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Xem [cảnh tối](art/renders/phase-4-dark.png), [cảnh sáng](art/renders/phase-4-lit.png) và [thông số hai model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
+**Bản chơi thử** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Bản hiện tại bắt đầu ở bước 2, với góc nhìn từ trên cao. Cảnh camera đi vào nhà nằm trong kế hoạch Phase 5. Xem [cửa sổ mới và thông số hai model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -69,7 +69,7 @@ Dự án dùng Vite, TypeScript và Three.js với mô hình GLB. Các con số 
 
 Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh hoặc ghi âm cá nhân cần ngân sách riêng nếu hỗ trợ tải lên.
 
-Hai model phòng và bóng ma có tổng dung lượng **495.632 byte** sau nén Meshopt. Cảnh dùng màu tại đỉnh và shader cho ánh sáng, không tải ảnh texture. Xem [số đo và quy trình dựng lại GLB](art/models/README.md).
+Hai model phòng và bóng ma có tổng dung lượng **563.976 byte** sau nén Meshopt. Cảnh dùng màu tại đỉnh và shader cho ánh sáng, không tải ảnh texture. Xem [số đo và quy trình dựng lại GLB](art/models/README.md).
 
 ## Những điều cần kiểm chứng bằng bản mẫu
 

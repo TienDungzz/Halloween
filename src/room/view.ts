@@ -45,7 +45,7 @@ vec3 floorColor(vec3 base, float d) {
   float plank = smoothstep(.0,.025,mod(p.y+4.6,.46));
   base *= .82*(1.-.54*edge)*(1.-occlusion)*(.87+.13*plank+.028*grain);
   vec2 ray = vec2(p.x-.18*(p.y+4.25),p.y);
-  float column = smoothstep(.055,.124,abs(mod(ray.x,1.18)-.59));
+  float column = smoothstep(.046,.103,abs(mod(ray.x+.42,.84)-.42));
   float moonbeam = column*(1.-smoothstep(1.55,1.7,abs(ray.x)))*smoothstep(1.12,3.9,-p.y);
   float fire = pool(p-vec2(3.74,-2.68),vec2(.68,1.41));
   base += reveal*(vec3(.24,.36,.57)*moonbeam+vec3(.8,.4,.015)*fire);
@@ -71,7 +71,8 @@ void main(){
   light += vec3(.04,.33,.68)*sky+vec3(1.05,.45,.04)*flame*(.69+sun);
   vec3 rgb = tint*light + (.095*rim+.125*bounce)*vec3(.67,.51,1.);
   rgb += vec3(.405,.146,.009)*flame + vec3(.015,.084,.21)*sky;
-  if(pos.z < -4. && tint.g>.84) rgb += vec3(.24,.35,.4);
+  if(pos.z < -4. && abs(pos.x)<2.) rgb += vec3(.2,.22,.13)*smoothstep(.79,.94,tint.g);
+  else if(pos.z < -4. && tint.g>.84) rgb += vec3(.24,.35,.4);
   if(pos.z < -3.9 && pos.y>4.) rgb+=vec3(.106,.056,.073)*smoothstep(4.,6.4,pos.y);
   if(tint.r>.84 && tint.g>.51 && tint.b<.62) rgb+=vec3(.33,.15,.03)*(.33+key+rim);
   if(pos.y<.07) rgb = floorColor(rgb,d);

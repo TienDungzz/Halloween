@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Dựng lại cửa sổ Gothic ở giữa phòng với bốn ô kính, ba hoa văn bốn cánh, trăng khuyết và mây nhiều lớp. Căn lại bốn vệt sáng trên sàn. Hai GLB có tổng dung lượng 563.976 byte.
+- Cập nhật [ảnh cận cảnh và thông số](art/models/README.md). Ghi cảnh camera đi vào nhà là việc chưa thực hiện ở mục 5.0 trong kế hoạch.
 - Hoàn tất Phase 4 với hai model GLB Gothic Moonlight tổng cộng 495.632 byte. Thay khối tạm, đồng bộ vùng chọn và va chạm, thêm chuyển động cho nắp hộp và lửa. Hiển thị thiệp dạng văn bản nếu tải model lỗi.
 - Thêm lệnh dựng, kiểm tra GLB và 14 kiểm thử về dung lượng, hình học và tương tác. Cập nhật [tài liệu model và ảnh chụp cảnh](art/models/README.md) cùng kết quả kiểm tra Phase 4 trong kế hoạch.
 - Hoàn tất Phase 3 với phòng Gothic Moonlight bằng khối tạm Three.js, bóng ma điều khiển bằng phím hoặc chạm, tìm đường tránh vật cản, đọc thiệp và bật sáng khi mở quà. Thêm 10 kiểm thử di chuyển.

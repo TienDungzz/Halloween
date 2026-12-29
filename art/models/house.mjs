@@ -1,4 +1,5 @@
-import { bronze, gold, midnight, sequence, tau, wood } from './geometry.mjs'
+import { moonWindow, crescent } from './moon-window.mjs'
+import { bronze, gold, midnight, sequence, tau } from './geometry.mjs'
 
 const blue = 0x373560,
   trim = 0x73518a,
@@ -108,25 +109,8 @@ function glass(m, w, h) {
 }
 
 export function windows(m) {
-  glass(m, 1.77, 4.65)
-  m.orb((v) => (v.y > 0.38 ? 0xfffee7 : 0x91e6fb), 0, 2.24, 0.28, 1.16, 1.18, 0.024, 36)
+  moonWindow(m)
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 4; i++) {
-      m.orb(
-        i % 2 ? 0x4589bc : 0x4da6cb,
-        side * (1.45 - i * 0.29),
-        0.32 - i * 0.08,
-        0.309,
-        0.32,
-        0.28 - i * 0.05,
-        0.012,
-      )
-    }
-    m.star(1.32 * side, 1.58, 0.33, 0.13, 0xffedab)
-    m.star(0.88 * side, 1.06, 0.33, 0.055)
-    for (let i = 0; i < 11; i++) {
-      m.star(side * (1.04 + 0.51 * Math.cos(i * 6.88)), 0.72 + 0.265 * i, 0.331, 0.016 + 0.012 * (i % 3))
-    }
     m.at(5.7 * side, -0.08, 3.97, [0, (-side * Math.PI) / 2, 0], () => glass(m, 1.06, 2.68))
   }
 }
@@ -196,16 +180,7 @@ function crownDetails(m) {
     )
     m.box(blue, side * 2, 0.235, -4.46, 3.85, 0.46, 0.19, 0.04)
   }
-  const crescent = sequence(24, (i) => {
-    const angle = (0.44 + (i * 1.38) / 23) * Math.PI
-    return [0.57 * Math.cos(angle), 0.57 * Math.sin(angle)]
-  })
-  const inner = sequence(18, (i) => {
-    const angle = (-0.5 - (i * 0.88) / 17) * Math.PI
-    return [0.44 + 0.486 * Math.cos(angle), 0.189 + 0.486 * Math.sin(angle)]
-  })
-  m.panel(0xffeacc, 0, 5.62, -4.36, [...crescent, ...inner.slice(1, -1)], 0.09)
-  m.star(0.23, 5.63, -4.21, 0.268)
+  crescent(m)
 }
 
 export function walls(m) {
