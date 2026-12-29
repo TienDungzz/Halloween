@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Phase 4 đã hoàn tất. Tiếp theo là Phase 5.** Phòng [Gothic Moonlight v01](art/references/README.md) đã chạy bằng hai [model GLB](art/models/README.md).
+**Đang thực hiện Phase 5. Đã hoàn tất 5.0, tiếp theo là 5.1.** Phòng [Gothic Moonlight v01](art/references/README.md) đã chạy bằng hai [model GLB](art/models/README.md).
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -73,15 +73,22 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 
 ## Phase 5 — Ánh sáng và trải nghiệm người nhận
 
-Đã chỉnh [vòm cửa sổ giữa](art/models/README.md) sau Phase 4. Bản hiện tại mở thẳng vào góc khám phá.
+Đã chỉnh [vòm cửa sổ giữa](art/models/README.md) sau Phase 4. Cảnh mở đầu dùng cùng phòng và camera với lượt khám phá.
 
-- [ ] 5.0 Bổ sung cảnh “Bước vào nhà” trước khi khám phá. Camera bắt đầu ở cận cảnh cửa sổ tối, đi vào phòng rồi chuyển sang góc nghiêng từ trên cao theo bóng ma. Kiểm tra chuyển cảnh trên khung dọc và ngang, hỗ trợ bỏ qua và giảm chuyển động. Thử mục tiêu tìm món đầu trong 5–10 giây kể cả khi bí ngô không có lời nhắn.
+- [x] 5.0 Bổ sung cảnh “Bước vào nhà” trước khi khám phá. Camera bắt đầu ở cận cảnh cửa sổ tối, đi vào phòng rồi chuyển sang góc nghiêng từ trên cao theo bóng ma. Kiểm tra chuyển cảnh trên khung dọc và ngang, hỗ trợ bỏ qua và giảm chuyển động. Thử mục tiêu tìm món đầu trong 5–10 giây kể cả khi bí ngô không có lời nhắn.
 - [ ] 5.1 Tạo vùng sáng di chuyển theo bóng ma. Giữ dấu sáng nhỏ ở món đã đọc và gợi hướng sau 15–20 giây không có tiến triển.
 - [ ] 5.2 Hiển thị lời nhắn dưới dạng văn bản an toàn. Hỗ trợ đóng, đọc lại, khôi phục tiêu điểm và tránh thao tác xuyên qua hộp thoại.
 - [ ] 5.3 Khi mở quà, lan ánh sáng từ bóng ma, bật lò sưởi và ánh trăng, lùi camera và hiện lời chúc. Hỗ trợ giảm chuyển động.
 - [ ] 5.4 Cung cấp chế độ đọc nhanh bằng HTML từ đầu, kể cả khi WebGL không khả dụng hoặc GLB tải lỗi.
 
 **Hoàn tất khi** cảnh chỉ sáng toàn bộ sau khi mở quà, đọc lại không tăng tiến độ và mọi nội dung vẫn đọc được khi tắt WebGL.
+
+### Kết quả kiểm tra 5.0
+
+- [Cận cửa sổ](art/renders/entrance-window.jpg) → [bóng ma xuất hiện](art/renders/entrance-ghost.jpg) → [điều khiển](art/renders/entrance-play.jpg). Camera bắt đầu từ mặt trong cửa sổ, lùi vào phòng và nâng lên trong 3,5 giây sau khi tải. Cảnh dùng hai GLB hiện có.
+- `npm test` đạt 57/57. Kiểm tra thời lượng, bỏ qua, khung hình và đường bay tới một món có lời nhắn với cả 42 tổ hợp từ 3 đến 6 món. `npm run build` thành công.
+- Trên Vite preview, Chromium dùng SwiftShader tải khoảng 743 kB khi mở mới. Playwright đo từ lúc điều hướng đến khi hộp thoại đầu tiên xuất hiện, đợi 0,85 giây sau khi nút tương tác xuất hiện rồi gửi phím E hoặc chạm. Mẫu 3 món mở phong thư sau 5,6 giây ở 960×660 và 6,5 giây ở 390×844. Mẫu 6 món mở bí ngô sau 7,3 giây ở 844×390. Kịch bản biết trước vị trí nút. Cần đo lại với người mới trên điện thoại thật ở Phase 7.
+- Đã thử bỏ qua bằng chạm, Esc và Tab rồi Enter, đổi hướng màn hình, bật giảm chuyển động từ đầu hoặc giữa cảnh và tắt WebGL. Tải lại vẫn có một canvas và một vòng lặp. Mẫu 6 món mở quà rồi đọc lại nến, tiến độ giữ nguyên 6/6.
 
 ## Phase 6 — Tạo thiệp và chia sẻ
 

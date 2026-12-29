@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Hoàn tất 5.0 với cảnh “Bước vào nhà” dài 3,5 giây, nút bỏ qua, phím Esc và hỗ trợ giảm chuyển động. Bóng ma dừng gần món có lời nhắn trước khi người nhận điều khiển.
+- Thêm tám kiểm thử cho cảnh mở đầu. Cập nhật README, lưu ba ảnh chuyển cảnh và ghi kết quả kiểm tra trong kế hoạch.
 - Dựng lại cửa sổ Gothic ở giữa phòng với bốn ô kính, ba hoa văn bốn cánh, trăng khuyết và mây nhiều lớp. Căn lại bốn vệt sáng trên sàn. Hai GLB có tổng dung lượng 563.976 byte.
 - Cập nhật [ảnh cận cảnh và thông số](art/models/README.md). Ghi cảnh camera đi vào nhà là việc chưa thực hiện ở mục 5.0 trong kế hoạch.
 - Hoàn tất Phase 4 với hai model GLB Gothic Moonlight tổng cộng 495.632 byte. Thay khối tạm, đồng bộ vùng chọn và va chạm, thêm chuyển động cho nắp hộp và lửa. Hiển thị thiệp dạng văn bản nếu tải model lỗi.

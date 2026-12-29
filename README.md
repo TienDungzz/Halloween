@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Bản chơi thử** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Bản hiện tại bắt đầu ở bước 2, với góc nhìn từ trên cao. Cảnh camera đi vào nhà nằm trong kế hoạch Phase 5. Xem [cửa sổ mới và thông số hai model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
+**Bản chơi thử** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Cảnh “Bước vào nhà” bắt đầu ở cửa sổ trăng rồi chuyển sang góc nhìn từ trên cao. Xem [cửa sổ mới và thông số hai model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -92,7 +92,13 @@ Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài the
 
 ## Chơi thử Gothic Moonlight
 
-Mở trang gốc sau khi chạy `npm run dev`. Dùng đường dẫn dưới đây để đổi thiệp mẫu. Tải lại trang sẽ bắt đầu lượt mới.
+Mở trang gốc sau khi chạy `npm run dev`. Cảnh mở đầu dài 3,5 giây sau khi tải xong phòng. Chọn **Bỏ qua** hoặc nhấn **Esc** để khám phá ngay. Nếu thiết bị bật giảm chuyển động, trang tự bỏ qua cảnh này.
+
+| Cửa sổ trăng | Bóng ma xuất hiện | Bắt đầu khám phá |
+| --- | --- | --- |
+| ![Cận cảnh cửa sổ](art/renders/entrance-window.jpg) | ![Camera nâng lên](art/renders/entrance-ghost.jpg) | ![Bóng ma gần bàn viết](art/renders/entrance-play.jpg) |
+
+Dùng đường dẫn dưới đây để đổi thiệp mẫu. Tải lại trang sẽ bắt đầu lượt mới. Bóng ma dừng gần phong thư ở mẫu 3 món và cạnh bí ngô ở mẫu 5 hoặc 6 món. Chọn nút tên món hoặc nhấn **E** để đọc, hoặc tự đi tìm món khác.
 
 | Đường dẫn | Nội dung |
 | --- | --- |

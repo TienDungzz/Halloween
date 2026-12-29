@@ -2,8 +2,14 @@ import { sampleCards } from './ecard/samples'
 import { createSession } from './ecard/session'
 import { sky } from './night'
 import { distance, targets, type TargetId } from './room/layout'
+import { Entrance, firstStop } from './room/entrance'
 import { Motion } from './room/motion'
 import type { makeView } from './room/view'
+
+type View = Awaited<ReturnType<typeof makeView>>
+const entrance = new Entrance()
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const skip = document.querySelector<HTMLButtonElement>('#skip')!
 
 const canvas = document.querySelector('canvas')!
 const dialog = document.querySelector('dialog')!
@@ -100,7 +106,7 @@ function updateActions() {
   })
 }
 
-function bindInput(view: Awaited<ReturnType<typeof makeView>>) {
+function bindInput(view: View) {
   window.addEventListener(
     'keydown',
     (event) => {
@@ -127,7 +133,7 @@ function bindInput(view: Awaited<ReturnType<typeof makeView>>) {
   )
 }
 
-function positionPins(view: Awaited<ReturnType<typeof makeView>>) {
+function positionPins(view: View) {
   const previous: { x: number; y: number }[] = []
   for (const [id, button] of pins) {
     const point = view.project(targets[id].marker)
@@ -142,36 +148,67 @@ function positionPins(view: Awaited<ReturnType<typeof makeView>>) {
   }
 }
 
-function start(view: Awaited<ReturnType<typeof makeView>>) {
+function prepareEntrance() {
+  const finish = () => entrance.finish()
+  if (reducedMotion.matches) finish()
+  skip.addEventListener('click', finish, options)
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Escape' && !dialog.open) finish()
+    },
+    options,
+  )
+  motion.position = firstStop(card.messages.map(({ id }) => id))
+}
+
+function beginExploration(view: View) {
+  const restore = document.activeElement === skip
   active.forEach(addPin)
   refresh()
   bindInput(view)
+  updateActions()
+  positionPins(view)
+  document.body.classList.remove('entering')
+  if (restore) buttons.querySelector('button')?.focus({ preventScroll: true })
+}
+
+function playFrame(view: View, dt: number, elapsed: number, dirty: boolean) {
+  const { x, z } = motion.position
+  const arrived = dialog.open ? undefined : motion.update(dt)
+  if (arrived) interact(arrived)
+  const changed = x !== motion.position.x || z !== motion.position.z
+  view.draw(motion.position, progress.roomLit, dt, elapsed)
+  if (changed || dirty || arrived) {
+    updateActions()
+    positionPins(view)
+  }
+}
+
+function start(view: View) {
   let frame = 0,
     last = 0,
     elapsed = 0
   let dirty = true
+  let entering = true
   function draw(now: number) {
-    if (dialog.open && !progress.roomLit && !dirty) {
-      last = now
-      frame = requestAnimationFrame(draw)
-      return
-    }
-    const { x, z } = motion.position
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0
+    const delta = last ? (now - last) / 1000 : 0
+    const dt = Math.min(0.1, delta)
     last = now
-    elapsed += dt
-    if (!dialog.open) {
-      const arrived = motion.update(dt)
-      if (arrived) interact(arrived)
-      if (arrived) dirty = true
+    if (entering) {
+      if (reducedMotion.matches) entrance.finish()
+      const fraction = entrance.advance(delta)
+      elapsed += dt
+      view.draw(motion.position, false, dt, elapsed, fraction)
+      if (fraction === 1) {
+        entering = false
+        beginExploration(view)
+      }
+    } else if (!dialog.open || progress.roomLit || dirty) {
+      elapsed += dt
+      playFrame(view, dt, elapsed, dirty)
     }
-    const changed = x !== motion.position.x || z !== motion.position.z
-    if (changed || dirty) updateActions()
-    view.draw(motion.position, progress.roomLit, dt, elapsed)
-    if (changed || dirty) {
-      positionPins(view)
-      dirty = false
-    }
+    dirty = false
     frame = requestAnimationFrame(draw)
   }
   function resume() {
@@ -220,6 +257,7 @@ document
   )
 
 function showText(reason: string) {
+  document.body.classList.remove('entering', 'loading')
   document.body.classList.add('fallback')
   document.querySelector('#count')!.textContent = String(card.messages.length)
   hint.textContent = reason
@@ -234,6 +272,7 @@ async function init() {
   if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) {
     return showText('Trình duyệt chưa hỗ trợ WebGL 2')
   }
+  prepareEntrance()
   hint.textContent = 'Đang mở căn phòng…'
   let dispose: (() => void) | undefined
   function stop() {
@@ -253,6 +292,7 @@ async function init() {
     if (controller.signal.aborted) return
     const view = await makeView(canvas)
     if (controller.signal.aborted) return view.dispose()
+    document.body.classList.remove('loading')
     dispose = start(view)
   } catch (error) {
     console.error(error)

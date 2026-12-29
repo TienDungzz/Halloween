@@ -1,5 +1,6 @@
 import {
   DoubleSide,
+  MathUtils,
   PerspectiveCamera,
   Plane,
   Raycaster,
@@ -9,6 +10,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+import { arrivalPosition, placeCamera } from './camera'
 import { loadModels, releaseModels, shade } from './models'
 import { type Point } from './layout'
 
@@ -26,7 +28,7 @@ void main(){
 const roomShader = `
 varying vec3 tint, pos, n;
 uniform vec2 player;
-uniform float reveal;
+uniform float reveal, opening;
 
 float pool(vec2 offset, vec2 radius){
   vec2 p = offset/radius;
@@ -83,6 +85,8 @@ void main(){
     rgb *= vec3(1.,.84,.73);
   vec3 dim = rgb * vec3(.185,.163,.294);
   dim += vec3(.018,.021,.105)*sky;
+  // The opening lights only the window. Full room lighting stays tied to the gift.
+  dim += opening * sky * vec3(.31,.48,.47) * rgb;
   rgb = mix(dim, rgb, visible);
   rgb += vec3(.465,.242,.033)*aura*(1.-.55*reveal)*smoothstep(.08,.78,d);
   if(tint.r>.99 && tint.g>.84 && pos.z>3.) rgb+=vec3(.51,.39,.022);
@@ -104,21 +108,22 @@ async function sceneObjects() {
   const { room, ghost } = await loadModels()
   const player = new Vector2()
   const reveal = { value: 0 }
+  const opening = { value: 0 }
   const settings = { vertexColors: true, side: DoubleSide, vertexShader }
   shade(
     room,
     new ShaderMaterial({
       ...settings,
       fragmentShader: roomShader,
-      uniforms: { player: { value: player }, reveal },
+      uniforms: { player: { value: player }, reveal, opening },
     }),
   )
   shade(ghost, new ShaderMaterial({ ...settings, fragmentShader: ghostShader }))
-  return { player, reveal, room, ghost }
+  return { player, reveal, opening, room, ghost }
 }
 
 export async function makeView(canvas: HTMLCanvasElement) {
-  const { player, reveal, room, ghost } = await sceneObjects()
+  const { player, reveal, opening, room, ghost } = await sceneObjects()
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   const scene = new Scene()
   const camera = new PerspectiveCamera(27, 1, 0.1, 120)
@@ -136,10 +141,11 @@ export async function makeView(canvas: HTMLCanvasElement) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
     renderer.setSize(width, height, false)
     camera.aspect = width / height
-    camera.fov = (360 / Math.PI) * Math.atan(Math.max(12.35, 13.7 / camera.aspect) / 50)
     camera.updateProjectionMatrix()
   }
-  function draw(p: Point, lit: boolean, dt: number, t: number) {
+  function draw(end: Point, lit: boolean, dt: number, t: number, progress = 1) {
+    const p = arrivalPosition(end, progress)
+    opening.value = 1 - MathUtils.smoothstep(progress, 0.18, 0.65)
     reveal.value = Math.min(1, reveal.value + (lit ? dt * 1.2 : 0))
     player.set(p.x, p.z)
     lid.position.y = 0.846 + reveal.value * 0.52
@@ -147,10 +153,7 @@ export async function makeView(canvas: HTMLCanvasElement) {
     flames.scale.y = 1 + 0.013 * Math.sin(t * 7)
     fire.scale.y = 1 + 0.04 * Math.sin(t * 9)
     ghost.position.set(p.x, 1 + 0.065 * Math.sin(t * 3), p.z)
-    const x = 0.045 * p.x,
-      z = 0.06 * p.z
-    camera.position.set(x, 17.68, z + 20)
-    camera.lookAt(x, 2.68, z)
+    placeCamera(camera, p, progress)
     renderer.render(scene, camera)
   }
   function project(point: [number, number, number]) {

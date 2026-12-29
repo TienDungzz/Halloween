@@ -343,3 +343,80 @@ dialog button {
     margin-top: 60px;
   }
 }
+
+/* Keep the canvas size fixed as the camera hands over to the player. */
+#skip {
+  display: none;
+  position: absolute;
+  right: max(12px, 3.5vw);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--edge);
+  background: #141028db;
+  color: var(--gold);
+  border-radius: 24px;
+  font-size: 14px;
+}
+#skip span {
+  font: 21px Georgia, serif;
+  margin-left: 6px;
+}
+.entering:not(.loading) #skip {
+  display: block;
+}
+#skip:hover {
+  background: #432958;
+}
+.entering .counter,
+.entering #help,
+.entering footer {
+  visibility: hidden;
+}
+.entering canvas {
+  cursor: default;
+  mask-image: linear-gradient(black 94%, transparent);
+}
+.loading #hint {
+  visibility: visible;
+  position: fixed;
+  inset: 50% 0 auto;
+  justify-content: center;
+  padding: 0;
+  border: none;
+}
+.entering #dedication {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  top: auto;
+  bottom: 24px;
+  width: 100%;
+  padding: 0 10px;
+  font: italic clamp(18px, 2vw, 24px) Georgia, serif;
+  color: var(--gold);
+  text-align: center;
+  text-shadow: 0 1px 7px #0a081a;
+  pointer-events: none;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .entering #dedication {
+    text-align: left;
+    bottom: 12px;
+    padding-left: 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .entering #dedication {
+    position: absolute;
+    top: 10%;
+    bottom: auto;
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entering:not(.loading) #skip {
+    display: none;
+  }
+}
