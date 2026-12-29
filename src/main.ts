@@ -9,6 +9,7 @@ import type { makeView } from './room/view'
 type View = Awaited<ReturnType<typeof makeView>>
 const entrance = new Entrance()
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const enter = document.querySelector<HTMLButtonElement>('#enter')!
 const skip = document.querySelector<HTMLButtonElement>('#skip')!
 
 const canvas = document.querySelector('canvas')!
@@ -148,18 +149,48 @@ function positionPins(view: View) {
   }
 }
 
-function prepareEntrance() {
-  const finish = () => entrance.finish()
-  if (reducedMotion.matches) finish()
-  skip.addEventListener('click', finish, options)
+function prepareEntrance(resume: () => void) {
+  motion.position = firstStop(card.messages.map(({ id }) => id))
+  if (reducedMotion.matches) {
+    entrance.finish()
+    return
+  }
+  document.body.classList.add('waiting')
+  const inputs = new AbortController()
+  const listeners = { signal: inputs.signal }
+  controller.signal.addEventListener('abort', () => inputs.abort(), { once: true })
+  function play() {
+    if (!entrance.waiting) return
+    if (document.activeElement === enter) skip.focus({ preventScroll: true })
+    entrance.begin()
+    document.body.classList.remove('waiting')
+    resume()
+  }
+  function finish() {
+    entrance.finish()
+    document.body.classList.remove('waiting')
+    resume()
+  }
+  enter.addEventListener('click', play, listeners)
+  canvas.addEventListener('click', play, listeners)
+  skip.addEventListener('click', finish, listeners)
+  reducedMotion.addEventListener(
+    'change',
+    () => {
+      if (reducedMotion.matches) finish()
+    },
+    listeners,
+  )
   window.addEventListener(
     'keydown',
     (event) => {
-      if (event.key === 'Escape' && !dialog.open) finish()
+      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return
+      if (event.key === 'Escape') finish()
+      if (event.target === document.body && (event.key === 'Enter' || event.key === ' ')) play()
     },
-    options,
+    listeners,
   )
-  motion.position = firstStop(card.messages.map(({ id }) => id))
+  return inputs
 }
 
 function beginExploration(view: View) {
@@ -191,12 +222,12 @@ function start(view: View) {
     elapsed = 0
   let dirty = true
   let entering = true
+  const inputs = prepareEntrance(resume)
   function draw(now: number) {
     const delta = last ? (now - last) / 1000 : 0
     const dt = Math.min(0.1, delta)
     last = now
     if (entering) {
-      if (reducedMotion.matches) entrance.finish()
       const fraction = entrance.advance(delta, view.duration)
       document.body.classList.toggle(
         'approaching',
@@ -205,6 +236,7 @@ function start(view: View) {
       elapsed += dt
       view.draw(motion.position, false, dt, elapsed, fraction)
       if (fraction === 1) {
+        inputs?.abort()
         entering = false
         beginExploration(view)
       }
@@ -213,7 +245,7 @@ function start(view: View) {
       playFrame(view, dt, elapsed, dirty)
     }
     dirty = false
-    frame = requestAnimationFrame(draw)
+    if (!entrance.waiting) frame = requestAnimationFrame(draw)
   }
   function resume() {
     cancelAnimationFrame(frame)
@@ -228,6 +260,7 @@ function start(view: View) {
   dialog.addEventListener('close', invalidate, options)
   const observer = new ResizeObserver(() => {
     view.resize()
+    if (entrance.waiting) resume()
     invalidate()
   })
   observer.observe(canvas)
@@ -261,7 +294,7 @@ document
   )
 
 function showText(reason: string) {
-  document.body.classList.remove('entering', 'loading')
+  document.body.classList.remove('entering', 'loading', 'waiting')
   document.body.classList.add('fallback')
   document.querySelector('#count')!.textContent = String(card.messages.length)
   hint.textContent = reason
@@ -276,7 +309,6 @@ async function init() {
   if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) {
     return showText('Trình duyệt chưa hỗ trợ WebGL 2')
   }
-  prepareEntrance()
   hint.textContent = 'Đang mở căn phòng…'
   let dispose: (() => void) | undefined
   function stop() {

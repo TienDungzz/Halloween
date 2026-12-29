@@ -19,7 +19,7 @@ export function flight(t: number) {
 
 export function porchCamera(camera: PerspectiveCamera, t: number) {
   const { approach, cross } = flight(t)
-  const far = Math.max(13.8, 11.45 / camera.aspect) / 44
+  const far = Math.max(15.2, 11.45 / camera.aspect) / 44
   const near = Math.max(3.65, 3.35 / camera.aspect) / 9.6
   const inside = Math.max(6.95, 5.35 / camera.aspect) / 11
   const zoom = lerp(lerp(far, near, approach), inside, cross)

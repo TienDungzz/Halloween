@@ -3,12 +3,26 @@ import { expect, test } from 'vitest'
 import { messageIds } from '../ecard/card'
 import { sampleCards } from '../ecard/samples'
 import { arrivalPosition, placeCamera } from './camera'
-import { Entrance, entranceSeconds, firstStop } from './entrance'
+import { Entrance, entranceSeconds, firstStop, indoorOnlySeconds } from './entrance'
 import { spawn, walkable } from './layout'
 import { Motion } from './motion'
 
+test.each([entranceSeconds, indoorOnlySeconds])(
+  'the %s second intro waits indefinitely for input',
+  (duration) => {
+    const intro = new Entrance()
+    expect(intro.advance(60, duration)).toBe(0)
+    expect(intro.waiting).toBe(true)
+    intro.begin()
+    expect(intro.advance(duration / 4, duration)).toBeCloseTo(0.25)
+    intro.begin()
+    expect(intro.advance(duration / 4, duration)).toBeCloseTo(0.5)
+  },
+)
+
 test('the opening advances by visible time and stops at the exploration view', () => {
   const intro = new Entrance()
+  intro.begin()
   expect(intro.advance(0)).toBe(0)
   for (let i = 0; i < 35; i++) intro.advance(entranceSeconds / 70)
   expect(intro.advance(0)).toBeCloseTo(0.5)
@@ -18,8 +32,10 @@ test('the opening advances by visible time and stops at the exploration view', (
 
 test.each([0, 1.5])('skipping at %s seconds is immediate and permanent', (time) => {
   const intro = new Entrance()
+  if (time) intro.begin()
   intro.advance(time)
   intro.finish()
+  expect(intro.waiting).toBe(false)
   expect(intro.advance(0)).toBe(1)
   expect(intro.advance(0.1)).toBe(1)
 })

@@ -29,12 +29,19 @@ export function firstStop(ids: readonly MessageId[]) {
 
 export class Entrance {
   private seconds = 0
+  waiting = true
+
+  begin() {
+    this.waiting = false
+  }
 
   finish() {
+    this.waiting = false
     this.seconds = entranceSeconds
   }
 
   advance(seconds: number, duration = entranceSeconds) {
+    if (this.waiting) return 0
     this.seconds = Math.min(duration, this.seconds + seconds)
     return this.seconds / duration
   }

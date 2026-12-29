@@ -76,7 +76,7 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 Đã chỉnh [vòm cửa sổ giữa](art/models/README.md) sau Phase 4. Cảnh mở đầu dùng cùng phòng và camera với lượt khám phá.
 
 - [x] 5.0 Bổ sung cảnh “Bước vào nhà” trước khi khám phá. Camera bắt đầu ở cận cảnh cửa sổ tối, đi vào phòng rồi chuyển sang góc nghiêng từ trên cao theo bóng ma. Kiểm tra chuyển cảnh trên khung dọc và ngang, hỗ trợ bỏ qua và giảm chuyển động. Thử mục tiêu tìm món đầu trong 5–10 giây kể cả khi bí ngô không có lời nhắn.
-- [x] 5.0a Mở rộng cảnh mở đầu theo [Đảo bay v01 đã duyệt](art/references/island-v01/README.md). Theo bóng ma đến nhà, mở cửa và qua ngưỡng cửa trước khi vào cảnh trong phòng. Giữ thao tác bỏ qua và chế độ giảm chuyển động.
+- [x] 5.0a Mở rộng cảnh mở đầu theo [Đảo bay v01 đã duyệt](art/references/island-v01/README.md). Theo bóng ma đến nhà, mở cửa và qua ngưỡng cửa trước khi vào cảnh trong phòng. Chờ người xem chọn **Vào nhà** trước khi bắt đầu. Giữ thao tác bỏ qua và chế độ giảm chuyển động.
 - [ ] 5.1 Tạo vùng sáng di chuyển theo bóng ma. Giữ dấu sáng nhỏ ở món đã đọc và gợi hướng sau 15–20 giây không có tiến triển.
 - [ ] 5.2 Hiển thị lời nhắn dưới dạng văn bản an toàn. Hỗ trợ đóng, đọc lại, khôi phục tiêu điểm và tránh thao tác xuyên qua hộp thoại.
 - [ ] 5.3 Khi mở quà, lan ánh sáng từ bóng ma, bật lò sưởi và ánh trăng, lùi camera và hiện lời chúc. Hỗ trợ giảm chuyển động.
@@ -92,6 +92,9 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 - Đã thử bỏ qua bằng chạm, Esc và Tab rồi Enter, đổi hướng màn hình, bật giảm chuyển động từ đầu hoặc giữa cảnh và tắt WebGL. Tải lại vẫn có một canvas và một vòng lặp. Mẫu 6 món mở quà rồi đọc lại nến, tiến độ giữ nguyên 6/6.
 
 ### Kết quả kiểm tra 5.0a
+
+- Sau khi thêm nút **Vào nhà**, thời gian ngắm đảo tùy người xem. Tính mục tiêu 5–10 giây từ thao tác bắt đầu. Các số đo từ khi tải trang bên dưới thuộc phiên bản tự phát trước đó.
+- Bản có nút chờ đạt 65/65 kiểm thử và build thành công. Đã thử chờ 9 giây, bấm Enter và Space, chạm nút hoặc cảnh, xoay màn hình, bỏ qua và bật giảm chuyển động trên Chromium mô phỏng.
 
 - Từ [đảo bay](art/renders/island-wide.jpg), bóng ma [mở cửa](art/renders/island-door.jpg) rồi [bay vào phòng](art/renders/island-threshold.jpg). Đã kiểm tra cả [bố cục dọc](art/renders/island-phone.jpg). Ngoại cảnh và đoạn qua cửa dài 4,6 giây, camera trong phòng chạy tiếp 2,25 giây.
 - `npm run check:models` đạt với 1.022.160 byte cho ba GLB. `npm test` đạt 63/63. Kiểm tra thêm bản lề, đường bay, khung hình và tính liên tục của camera. `npm run build` thành công.

@@ -466,3 +466,59 @@ dialog button {
     transition: none;
   }
 }
+
+/* Hold the wide shot until the recipient chooses to enter. */
+.waiting {
+  --enter-bottom: max(14px, env(safe-area-inset-bottom));
+}
+@media (max-aspect-ratio: 2/3) {
+  .waiting {
+    --enter-bottom: max(7dvh, env(safe-area-inset-bottom));
+  }
+}
+#enter {
+  display: none;
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--enter-bottom);
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  min-height: 46px;
+  border-radius: 32px;
+  border: 1px solid #fff0c9;
+  color: #301734;
+  background: linear-gradient(#ffe9b6, #ffbf72);
+  box-shadow: 0 4px 18px #09051b80, 0 0 26px #ffbd612b;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#enter span {
+  font: 22px Georgia, serif;
+}
+#enter:hover {
+  background: #ffedc6;
+}
+.waiting #enter {
+  display: flex;
+}
+.waiting canvas {
+  cursor: pointer;
+}
+.waiting #dedication {
+  bottom: calc(var(--enter-bottom) + 56px);
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #enter {
+    left: auto;
+    right: max(12px, 3.5vw);
+    transform: none;
+    padding: 0 16px;
+  }
+  .waiting #dedication {
+    bottom: 16px;
+    width: 36%;
+  }
+}

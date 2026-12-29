@@ -30,7 +30,7 @@ Phong cách đề xuất là Halloween ấm áp, hơi bí ẩn. Dùng hình kh�
 
 ### Người nhận
 
-1. **Bước vào nhà.** Bóng ma bay theo lối đá, đẩy cửa đỏ và vào căn phòng tối. Camera đi theo qua ngưỡng cửa rồi nâng lên khi bóng ma dừng cạnh món đồ đầu tiên để người nhận có thể tìm thấy lời nhắn trong khoảng 5–10 giây.
+1. **Bước vào nhà.** Người nhận có thể ngắm đảo bay bao lâu tùy ý. Khi họ chọn **Vào nhà**, bóng ma bay theo lối đá, đẩy cửa đỏ và vào căn phòng tối. Camera đi theo qua ngưỡng cửa rồi nâng lên khi bóng ma dừng cạnh món đồ đầu tiên để người nhận có thể tìm thấy lời nhắn trong khoảng 5–10 giây kể từ lúc bắt đầu hoạt cảnh.
 2. **Tự khám phá.** Camera nhìn nghiêng từ trên cao và đi theo bóng ma. Người nhận tự chọn hướng đi. Vật ở gần hiện rõ, vật ở rìa vùng sáng chỉ còn đường nét. Xa hơn là bóng tối với vài đốm sáng gợi ý.
 3. **Đọc lời nhắn.** Khi đến gần, người nhận có thể mở món đồ. Món đã mở giữ một quầng sáng nhỏ làm dấu. Mở lại cho phép đọc lại mà không tăng tiến độ.
 4. **Mở quà cuối.** Khi đã đọc đủ các lời nhắn, hộp quà trên thảm mở khóa. Khi người nhận mở hộp, ánh sáng lan từ bóng ma ra khắp phòng. Camera lùi ra để thấy căn nhà sáng đèn và lời chúc cuối của người gửi.
@@ -92,7 +92,7 @@ Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài the
 
 ## Chơi thử Gothic Moonlight
 
-Mở trang gốc sau khi chạy `npm run dev`. Cảnh mở đầu dài 6,85 giây sau khi tải xong. Chọn **Bỏ qua** hoặc nhấn **Esc** để khám phá ngay. Nếu thiết bị bật giảm chuyển động, trang bỏ qua cảnh mở đầu và không tải đảo bay. Nếu riêng đảo bay tải lỗi, camera bắt đầu ở cửa sổ trăng và chuyển sang khám phá sau 3,5 giây.
+Mở trang gốc sau khi chạy `npm run dev`. Trang giữ nguyên toàn cảnh đảo bay cho đến khi người xem chọn **Vào nhà**, chạm vào cảnh hoặc nhấn **Enter** hay **Space**. Lúc đó hoạt cảnh dài 6,85 giây mới bắt đầu. Chọn **Bỏ qua** hoặc nhấn **Esc** để khám phá ngay. Nếu thiết bị bật giảm chuyển động, trang bỏ qua cảnh mở đầu và không tải đảo bay. Nếu riêng đảo bay tải lỗi, camera chờ ở cửa sổ trăng. Sau khi người xem chọn **Vào nhà**, đoạn trong phòng kéo dài 3,5 giây.
 
 | Đến đảo bay | Đẩy cửa | Vào phòng |
 | --- | --- | --- |
