@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- Hoàn tất Phase 4 với hai model GLB Gothic Moonlight tổng cộng 495.632 byte. Thay khối tạm, đồng bộ vùng chọn và va chạm, thêm chuyển động cho nắp hộp và lửa. Hiển thị thiệp dạng văn bản nếu tải model lỗi.
+- Thêm lệnh dựng, kiểm tra GLB và 14 kiểm thử về dung lượng, hình học và tương tác. Cập nhật [tài liệu model và ảnh chụp cảnh](art/models/README.md) cùng kết quả kiểm tra Phase 4 trong kế hoạch.
 - Hoàn tất Phase 3 với phòng Gothic Moonlight bằng khối tạm Three.js, bóng ma điều khiển bằng phím hoặc chạm, tìm đường tránh vật cản, đọc thiệp và bật sáng khi mở quà. Thêm 10 kiểm thử di chuyển.
 - Hoàn tất Phase 2 với dữ liệu thiệp v1, kiểm tra đầu vào, tiến độ riêng cho từng lượt đọc và quy tắc mở quà. Thêm ba thiệp mẫu cùng kiểm thử Vitest chạy bằng `npm test`.
 - Hoàn tất Phase 1 với Gothic Moonlight v01, sáu điểm chứa lời nhắn và bản duyệt 2D ở bốn kích thước. Ghi quy trình nhánh theo phase.

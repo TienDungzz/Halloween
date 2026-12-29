@@ -3,7 +3,7 @@ import { createSession } from './ecard/session'
 import { sky } from './night'
 import { distance, targets, type TargetId } from './room/layout'
 import { Motion } from './room/motion'
-import { makeView } from './room/view'
+import type { makeView } from './room/view'
 
 const canvas = document.querySelector('canvas')!
 const dialog = document.querySelector('dialog')!
@@ -100,7 +100,7 @@ function updateActions() {
   })
 }
 
-function bindInput(view: ReturnType<typeof makeView>) {
+function bindInput(view: Awaited<ReturnType<typeof makeView>>) {
   window.addEventListener(
     'keydown',
     (event) => {
@@ -118,23 +118,16 @@ function bindInput(view: ReturnType<typeof makeView>) {
   canvas.addEventListener(
     'click',
     (event) => {
-      const click = { x: event.offsetX, y: event.offsetY }
-      for (const [id, pin] of pins) {
-        const [x, y, z] = targets[id].marker
-        const center = view.project([x, y - 0.72, z])
-        if (Math.hypot(center.x - click.x, center.y - click.y) < Math.max(20, pin.offsetWidth * 0.65)) {
-          select(id)
-          return
-        }
-      }
-      const point = view.floorPoint(click.x, click.y)
+      const { name, point } = view.pick(event.offsetX, event.offsetY)
+      const id = active.find((item) => item === name)
+      if (id) return select(id)
       if (point) motion.go(point)
     },
     options,
   )
 }
 
-function positionPins(view: ReturnType<typeof makeView>) {
+function positionPins(view: Awaited<ReturnType<typeof makeView>>) {
   const previous: { x: number; y: number }[] = []
   for (const [id, button] of pins) {
     const point = view.project(targets[id].marker)
@@ -149,7 +142,7 @@ function positionPins(view: ReturnType<typeof makeView>) {
   }
 }
 
-function start(view: ReturnType<typeof makeView>) {
+function start(view: Awaited<ReturnType<typeof makeView>>) {
   active.forEach(addPin)
   refresh()
   bindInput(view)
@@ -158,6 +151,11 @@ function start(view: ReturnType<typeof makeView>) {
     elapsed = 0
   let dirty = true
   function draw(now: number) {
+    if (dialog.open && !progress.roomLit && !dirty) {
+      last = now
+      frame = requestAnimationFrame(draw)
+      return
+    }
     const { x, z } = motion.position
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0
     last = now
@@ -221,23 +219,45 @@ document
     options,
   )
 
-if (canvas.getContext('webgl2', { alpha: true, antialias: true })) {
-  const dispose = start(makeView(canvas))
-  import.meta.hot?.dispose(dispose)
-  window.addEventListener(
-    'pagehide',
-    (e) => {
-      if (!e.persisted) dispose()
-    },
-    options,
-  )
-} else {
+function showText(reason: string) {
   document.body.classList.add('fallback')
   document.querySelector('#count')!.textContent = String(card.messages.length)
-  hint.textContent = 'Trình duyệt chưa hỗ trợ WebGL 2'
+  hint.textContent = reason
   document.querySelector('main')!.textContent = [
     card.greeting,
     ...card.messages.map((m) => m.text),
     card.finalWish,
   ].join('\n\n')
 }
+
+async function init() {
+  if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) {
+    return showText('Trình duyệt chưa hỗ trợ WebGL 2')
+  }
+  hint.textContent = 'Đang mở căn phòng…'
+  let dispose: (() => void) | undefined
+  function stop() {
+    controller.abort()
+    dispose?.()
+  }
+  import.meta.hot?.dispose(stop)
+  window.addEventListener(
+    'pagehide',
+    (e) => {
+      if (!e.persisted) stop()
+    },
+    options,
+  )
+  try {
+    const { makeView } = await import('./room/view')
+    if (controller.signal.aborted) return
+    const view = await makeView(canvas)
+    if (controller.signal.aborted) return view.dispose()
+    dispose = start(view)
+  } catch (error) {
+    console.error(error)
+    if (!controller.signal.aborted) showText('Không tải được căn phòng. Bạn có thể đọc thiệp ở đây.')
+  }
+}
+
+void init()

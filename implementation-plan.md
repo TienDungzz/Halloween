@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Phase 3 đã hoàn tất. Tiếp theo là Phase 4.** [Gothic Moonlight v01](art/references/README.md) đã được duyệt. Giữ đường đi và ID tương tác đã thử khi thay khối tạm bằng GLB.
+**Phase 4 đã hoàn tất. Tiếp theo là Phase 5.** Phòng [Gothic Moonlight v01](art/references/README.md) đã chạy bằng hai [model GLB](art/models/README.md).
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -54,14 +54,22 @@ Bản chạy thử dùng [bố cục và tọa độ tiếp cận](src/room/layo
 
 ## Phase 4 — Dựng và tích hợp model GLB
 
-Bắt đầu khi Phase 3 xác nhận được tỉ lệ và lối đi.
+Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích thước đồ vật đã dựng.
 
-- [ ] 4.1 Ghi kích thước, trục, điểm gốc, tên node, ID tương tác và dung lượng dự kiến của từng model. Thử xuất và tải lại một món bằng GLTFLoader.
-- [ ] 4.2 Dựng kiến trúc, vòm Gothic, cửa sổ trăng, sàn và phào trang trí. So sánh ảnh cùng góc camera với mockup đã duyệt.
-- [ ] 4.3 Dựng giá sách, lò sưởi, bàn ghế, thảm, các món chứa lời nhắn, hộp quà và bóng ma. Tách phần chuyển động khỏi phần tĩnh.
-- [ ] 4.4 Dùng lại vật liệu, nén khi có lợi và thay từng khối tạm bằng GLB. Kiểm tra texture, tỉ lệ, vùng chọn, va chạm và thời gian giải mã.
+- [x] 4.1 Ghi kích thước, trục, điểm gốc, tên node, ID tương tác và dung lượng dự kiến của từng model. Thử xuất và tải lại một món bằng GLTFLoader.
+- [x] 4.2 Dựng kiến trúc, vòm Gothic, cửa sổ trăng, sàn và phào trang trí. So sánh ảnh cùng góc camera với mockup đã duyệt.
+- [x] 4.3 Dựng giá sách, lò sưởi, bàn ghế, thảm, các món chứa lời nhắn, hộp quà và bóng ma. Tách phần chuyển động khỏi phần tĩnh.
+- [x] 4.4 Dùng lại vật liệu, nén khi có lợi và thay từng khối tạm bằng GLB. Kiểm tra texture, tỉ lệ, vùng chọn, va chạm và thời gian giải mã.
 
 **Hoàn tất khi** cảnh tải đủ model, tổng GLB kể cả texture nhúng không quá 5 MB và mọi món vẫn tiếp cận được.
+
+### Kết quả kiểm tra Phase 4
+
+- **4.1** — [Thông số và cách dựng lại](art/models/README.md) gồm kích thước, điểm gốc, tên node và dung lượng. Sau `npm ci` trong thư mục sạch, `npm run models` tái tạo hai GLB khớp từng byte. Một lần đo GLTFLoader từ bộ nhớ trên Node.js 24 mất 6,18 ms cho bóng ma và 9,34 ms cho phòng, chưa gồm tải mạng.
+- **4.2** — Đối chiếu [mockup 03](art/references/room-v01-gothic.png) với ảnh WebGL [tối](art/renders/phase-4-dark.png) và [sáng](art/renders/phase-4-lit.png) cùng vị trí camera. Giữ hai cửa sổ bên, sàn vát góc và vòm giữa. Viền vòm và bóng đổ được giản lược.
+- **4.3** — 18 mesh trong phòng cùng một mesh bóng ma. Nắp quà, lửa lò và lửa nến có chuyển động riêng. Chromium ghi nhận 19 lệnh vẽ và 29.791 tam giác mỗi khung hình ở cả hai trạng thái. Sau khi giải phóng, số geometry do renderer theo dõi về 0.
+- **4.4** — `npm run check:models` đạt, tổng 495.632 byte, dưới giới hạn 5.000.000 byte. `npm test` đạt 49/49, gồm đường đi, vùng va chạm và chọn trúng sáu món cùng hộp quà. `npm run build` thành công.
+- **4.4** — Chromium trên Vite preview tải khoảng 673 kB khi mở mới. Playwright mở được hộp quà bằng bàn phím ở 960×660 (3 món) và chạm mô phỏng ở 390×844 (3 và 5 món), 844×390 (6 món). Đã thử đổi kích thước, đọc lại, chạm sàn và chặn tải GLB để kiểm tra bản văn bản. WebGL dùng SwiftShader, chưa kiểm chứng FPS trên điện thoại thật.
 
 ## Phase 5 — Ánh sáng và trải nghiệm người nhận
 

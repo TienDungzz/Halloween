@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Trạng thái:** Đã có bản thử khám phá phòng Gothic Moonlight với hình khối Three.js và thiệp mẫu. Model GLB, trình soạn thiệp và chia sẻ liên kết sẽ được triển khai ở các phase sau.
+**Trạng thái Phase 4** — Đã có thể khám phá phòng Gothic Moonlight bằng bóng ma, đọc thiệp mẫu và mở quà. Xem [cảnh tối](art/renders/phase-4-dark.png), [cảnh sáng](art/renders/phase-4-lit.png) và [thông số hai model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -12,7 +12,7 @@ Người gửi giấu những lời nhắn dành cho người thân trong một 
 
 ## Phạm vi đề xuất cho bản đầu
 
-Xem [bố cục Gothic Moonlight v01 đã duyệt](art/references/README.md) trước khi dựng mô hình 3D.
+Căn phòng dựa trên [bố cục Gothic Moonlight v01 đã duyệt](art/references/README.md).
 
 Dùng **một căn phòng duy nhất** trong căn nhà nhỏ kiểu mô hình thu nhỏ (diorama). Các góc phòng có dấu hiệu riêng để người nhận dễ định hướng trong bóng tối. Một phòng cũng cho phép camera thu trọn mọi món đồ ở cảnh kết và giúp giới hạn dung lượng tải trên điện thoại.
 
@@ -69,7 +69,7 @@ Dự án dùng Vite, TypeScript và Three.js với mô hình GLB. Các con số 
 
 Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh hoặc ghi âm cá nhân cần ngân sách riêng nếu hỗ trợ tải lên.
 
-Ưu tiên dùng lại model nến, sách và bí ngô. Có thể dựng sàn và tường bằng hình học đơn giản trong Three.js. Thử vật liệu phát sáng cho nến và ánh sáng tính sẵn cho cảnh kết để giảm số nguồn sáng động. Đo cả cảnh tối lẫn lúc cả phòng sáng đèn.
+Hai model phòng và bóng ma có tổng dung lượng **495.632 byte** sau nén Meshopt. Cảnh dùng màu tại đỉnh và shader cho ánh sáng, không tải ảnh texture. Xem [số đo và quy trình dựng lại GLB](art/models/README.md).
 
 ## Những điều cần kiểm chứng bằng bản mẫu
 
@@ -84,11 +84,13 @@ Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh ho�
 Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài theo lockfile rồi `npm run dev` để mở máy chủ Vite.
 
 - `npm test` chạy Vitest một lần trong Node.js, không cần trình duyệt hoặc WebGL.
+- `npm run models` tạo lại hai GLB từ mã dựng trong [art/models](art/models/README.md).
+- `npm run check:models` tải lại GLB, kiểm tra hình học, tên node và giới hạn 5 MB.
 - `npm run typecheck` kiểm tra kiểu TypeScript.
 - `npm run build` kiểm tra kiểu và tạo bản phát hành trong `dist/`.
 - `npm run preview` phục vụ bản vừa build để kiểm tra cục bộ.
 
-## Chơi thử Phase 3
+## Chơi thử Gothic Moonlight
 
 Mở trang gốc sau khi chạy `npm run dev`. Dùng đường dẫn dưới đây để đổi thiệp mẫu. Tải lại trang sẽ bắt đầu lượt mới.
 
@@ -102,7 +104,7 @@ Mở trang gốc sau khi chạy `npm run dev`. Dùng đường dẫn dưới đ�
 - **Chuột và cảm ứng** — Chọn một ngôi sao để bóng ma tự đi đến vật thể và đọc lời nhắn, hoặc chọn điểm trống trên sàn để di chuyển. Chọn dấu ✓ để đọc lại.
 - Đọc đủ lời nhắn theo thứ tự bất kỳ, sau đó mở hộp quà giữa thảm để thắp sáng phòng. Nút ? hiển thị lời mở đầu và hướng dẫn.
 
-Bản thử dùng [hình khối tạm](src/room/) để kiểm tra đường đi và vùng sáng. Khi WebGL 2 không khả dụng, trang hiển thị nội dung dưới dạng văn bản.
+Khi WebGL 2 không khả dụng hoặc model tải lỗi, trang hiển thị nội dung thiệp dưới dạng văn bản.
 
 ## Dữ liệu và tiến độ đọc thiệp
 

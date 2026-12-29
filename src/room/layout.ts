@@ -5,14 +5,14 @@ export type TargetId = MessageId | 'gift'
 
 export const spawn = { x: 0, z: 3.5 }
 
-// [x, z, width, depth] on the floor. Keep collision and proxy geometry in sync.
+// [x, z, width, depth] on the floor. World-space clearances for the angled GLB furniture.
 export const footprints = {
-  shelf: [-4, -3.65, 2.55, 1.05],
-  hearth: [4, -3.65, 2.6, 1.1],
-  desk: [-4.36, 1.45, 2, 1.23],
-  stool: [-3.9, 2.65, 0.82, 0.82],
-  pumpkin: [1.94, 3.32, 1.12, 0.96],
-  gift: [0, 0, 1.16, 1.08],
+  shelf: [-4, -3.65, 2.84, 1.65],
+  hearth: [4, -3.65, 2.94, 1.65],
+  desk: [-4.36, 1.45, 2.28, 1.68],
+  stool: [-3.9, 2.65, 0.84, 0.84],
+  pumpkin: [1.94, 3.32, 1.18, 1.1],
+  gift: [0, 0, 1.58, 1.58],
 } as const
 
 export interface Target {
@@ -25,11 +25,11 @@ export interface Target {
 export const targets: Record<TargetId, Target> = {
   pumpkin: { name: 'Bí ngô', approach: { x: 1, z: 3.32 }, marker: [1.94, 1.64, 3.32] },
   letter: { name: 'Phong thư', approach: { x: -2.72, z: 1.85 }, marker: [-3.85, 1.68, 1.7] },
-  crystal: { name: 'Quả cầu', approach: { x: -4.8, z: 0.35 }, marker: [-4.98, 2.42, 1.12] },
-  book: { name: 'Cuốn sách', approach: { x: -4, z: -2.48 }, marker: [-4, 2.2, -3.05] },
-  painting: { name: 'Bức tranh', approach: { x: 3.2, z: -2.5 }, marker: [3.45, 3.7, -4.18] },
-  candles: { name: 'Nến', approach: { x: 4.6, z: -2.5 }, marker: [4.65, 2.9, -3.42] },
-  gift: { name: 'Hộp quà', approach: { x: 0, z: 1.1 }, marker: [0, 1.95, 0] },
+  crystal: { name: 'Quả cầu', approach: { x: -4.8, z: 0.15 }, marker: [-4.98, 2.42, 1.12] },
+  book: { name: 'Cuốn sách', approach: { x: -4, z: -2.3 }, marker: [-4, 2.2, -3.05] },
+  painting: { name: 'Bức tranh', approach: { x: 3.2, z: -2.3 }, marker: [3.49, 4.16, -4.18] },
+  candles: { name: 'Nến', approach: { x: 4.6, z: -2.3 }, marker: [4.65, 3.12, -3.42] },
+  gift: { name: 'Hộp quà', approach: { x: 0, z: 1.32 }, marker: [0, 1.95, 0] },
 }
 
 const obstacles = Object.values(footprints)

@@ -9,81 +9,122 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { architecture } from './architecture'
+import { loadModels, releaseModels, shade } from './models'
 import { type Point } from './layout'
-import { furnish, ghostShape } from './props'
-import { Shapes } from './shapes'
 
 const vertexShader = `
+#include <colorspace_pars_fragment>
 varying vec3 tint, pos, n;
 void main(){
-  tint = color;
+  tint = sRGBTransferOETF(vec4(color.rgb,1.)).rgb;
   pos = (modelMatrix * vec4(position, 1.)).xyz;
   n = mat3(modelMatrix) * normal;
   gl_Position = projectionMatrix * viewMatrix * vec4(pos,1.);
 }`
 
+// Local gradients for the window, candles and fireplace avoid per-prop lights.
 const roomShader = `
 varying vec3 tint, pos, n;
 uniform vec2 player;
 uniform float reveal;
+
+float pool(vec2 offset, vec2 radius){
+  vec2 p = offset/radius;
+  return exp(-dot(p,p));
+}
+
+vec3 floorColor(vec3 base, float d) {
+  vec2 p = pos.xz;
+  float grain = sin(p.y*176.+sin(p.x*2.8+p.y*35.)*2.) * sin(p.y*57.+p.x);
+  float occlusion = .55*pool(p-vec2(0,.08),vec2(.99,.88))
+    + .53*pool(p-vec2(-4.25,1.68),vec2(1.58,1.11))
+    + .31*pool(p-vec2(-3.89,2.74),vec2(.58,.61))
+    + .55*pool(p-vec2(1.94,3.32),vec2(.78,.66))
+    + .51*pool(vec2(abs(p.x)-4.,p.y+3.41),vec2(1.66,1.09));
+  float edge = smoothstep(4.,5.8,abs(p.x)) + smoothstep(3.5,4.7,-p.y);
+  float plank = smoothstep(.0,.025,mod(p.y+4.6,.46));
+  base *= .82*(1.-.54*edge)*(1.-occlusion)*(.87+.13*plank+.028*grain);
+  vec2 ray = vec2(p.x-.18*(p.y+4.25),p.y);
+  float column = smoothstep(.055,.124,abs(mod(ray.x,1.18)-.59));
+  float moonbeam = column*(1.-smoothstep(1.55,1.7,abs(ray.x)))*smoothstep(1.12,3.9,-p.y);
+  float fire = pool(p-vec2(3.74,-2.68),vec2(.68,1.41));
+  base += reveal*(vec3(.24,.36,.57)*moonbeam+vec3(.8,.4,.015)*fire);
+  return base*(.46+.54*smoothstep(.09,.66,d));
+}
+
 void main(){
-  float facing = .66 + .37 * max(0.,dot(n,normalize(vec3(-.35,.84,.55))));
-  float d = distance(pos.xz, player);
-  float aura = 1.-smoothstep(.4, 3.2, d);
-  float fire = length(pos-vec3(4.,1.,-3.));
-  float moon = length(pos-vec3(0.,2.4,-4.));
-  float flame = exp(-fire*fire*.42);
-  float sky = exp(-moon*moon*.23);
-  vec3 ambient = mix(vec3(.21,.19,.36),vec3(.88,.82,.94),reveal);
-  vec3 light = ambient + vec3(.11,.27,.45)*sky + vec3(.45,.18,.06)*flame;
-  light += vec3(.94,.71,.43)*aura*(1.-reveal*.62);
-  vec3 rgb = tint * light * facing;
-  rgb += vec3(.17,.095,.015)*(aura+flame) + vec3(.025,.042,.15)*sky;
-  if (tint.r>.99 && tint.g>.84 && pos.z>3.) rgb+=vec3(.45,.36,.02);
-  if (pos.z< -4.26 && pos.y>1. && tint.g>.93) rgb+=vec3(.16,.29,.31);
-  if (tint.r>.98 && pos.z< -2.8 && pos.x>2.4 && pos.y<2.7) rgb*=.35+.65*max(aura,reveal);
-  rgb+=vec3(.08,.16,.29)*sky*reveal;
-  if(pos.z< -4.) rgb*=.7+.3*max(aura,reveal);
-  if(pos.y<.06 && pos.z< -1.) {
-    float stripe = smoothstep(.1,.17,abs(mod(pos.x+.63,1.26)-.63));
-    rgb += vec3(.08,.2,.33)*stripe*reveal*exp(-pos.x*pos.x*.38)*smoothstep(1.,3.6,-pos.z);
-  }
-  if (pos.y<.06) rgb*=.55+.45*smoothstep(.1,.69,d);
-  gl_FragColor = vec4(rgb,1.);
+  vec3 normal = normalize(n);
+  vec3 view = normalize(cameraPosition-pos);
+  float d = distance(pos.xz,player);
+  float aura = (1.-smoothstep(.24,3.35,d))*(1.-smoothstep(1.,3.,pos.y));
+  float visible = max(aura,reveal);
+  float moon = distance(pos,vec3(0.,2.78,-4.12));
+  float fire = distance(pos,vec3(4.,.87,-2.89));
+  float wick = distance(pos,vec3(4.53,2.54,-3.47));
+  float sky = exp(-moon*moon*.27);
+  float flame = exp(-fire*fire*.58)+exp(-wick*wick*1.72);
+  float rim = pow(1.-abs(dot(normal,view)),2.);
+  float key = max(dot(normal,normalize(vec3(-.51,.64,.58))),0.);
+  float bounce = max(dot(normal,normalize(vec3(.5,.48,-.68))),0.);
+  float sun = max(dot(normal,normalize(vec3(4.,1.,-2.83)-pos)),0.);
+  vec3 light = vec3(.43,.37,.56)+vec3(.59,.59,.54)*key+vec3(.33,.42,.61)*bounce;
+  light += vec3(.04,.33,.68)*sky+vec3(1.05,.45,.04)*flame*(.69+sun);
+  vec3 rgb = tint*light + (.095*rim+.125*bounce)*vec3(.67,.51,1.);
+  rgb += vec3(.405,.146,.009)*flame + vec3(.015,.084,.21)*sky;
+  if(pos.z < -4. && tint.g>.84) rgb += vec3(.24,.35,.4);
+  if(pos.z < -3.9 && pos.y>4.) rgb+=vec3(.106,.056,.073)*smoothstep(4.,6.4,pos.y);
+  if(tint.r>.84 && tint.g>.51 && tint.b<.62) rgb+=vec3(.33,.15,.03)*(.33+key+rim);
+  if(pos.y<.07) rgb = floorColor(rgb,d);
+  float sheen = pow(max(0.,dot(normal,normalize(view+vec3(-.53,.54,.08)))),22.);
+  rgb += vec3(1.,.86,.67)*sheen*.32*smoothstep(.1,.47,pos.y);
+  rgb *= 1.-.31*smoothstep(3.6,5.65,abs(pos.x))*(1.-smoothstep(0.,.7,pos.y));
+  if(pos.y>.08 && pos.x>2.4 && pos.y<2.9 && pos.z< -2.6)
+    rgb *= vec3(1.,.84,.73);
+  vec3 dim = rgb * vec3(.185,.163,.294);
+  dim += vec3(.018,.021,.105)*sky;
+  rgb = mix(dim, rgb, visible);
+  rgb += vec3(.465,.242,.033)*aura*(1.-.55*reveal)*smoothstep(.08,.78,d);
+  if(tint.r>.99 && tint.g>.84 && pos.z>3.) rgb+=vec3(.51,.39,.022);
+  if(pos.y>.08 && pos.y<1.4 && pos.z>2.76 && pos.x>1.25) rgb+=vec3(.2,.05,.0);
+  gl_FragColor=vec4(rgb,1.);
 }`
 
 const ghostShader = `
-varying vec3 tint, n;
+varying vec3 tint, n, pos;
 void main(){
-  float rim = pow(1.-abs(dot(normalize(n),vec3(0.,.6,.8))),2.);
-  gl_FragColor = vec4(tint * (.96+.09*n.y) + vec3(.06,.16,.28)*rim,1.);
+  vec3 normal=normalize(n);
+  float edge=pow(1.-abs(dot(normal,normalize(cameraPosition-pos))),2.);
+  float folds=dot(normal,normalize(vec3(-.4,.32,.7)));
+  vec3 fabric=tint*(.91+.13*folds)+vec3(.145,.084,.039)*(1.-smoothstep(.38,1.5,pos.y));
+  gl_FragColor=vec4(fabric+vec3(.23,.24,.33)*edge,1.);
 }`
 
-function sceneObjects() {
-  const shapes = new Shapes()
-  architecture(shapes)
-  furnish(shapes)
+async function sceneObjects() {
+  const { room, ghost } = await loadModels()
   const player = new Vector2()
   const reveal = { value: 0 }
   const settings = { vertexColors: true, side: DoubleSide, vertexShader }
-  const room = shapes.mesh(
+  shade(
+    room,
     new ShaderMaterial({
       ...settings,
       fragmentShader: roomShader,
       uniforms: { player: { value: player }, reveal },
     }),
   )
-  const ghost = ghostShape().mesh(new ShaderMaterial({ ...settings, fragmentShader: ghostShader }))
+  shade(ghost, new ShaderMaterial({ ...settings, fragmentShader: ghostShader }))
   return { player, reveal, room, ghost }
 }
 
-export function makeView(canvas: HTMLCanvasElement) {
+export async function makeView(canvas: HTMLCanvasElement) {
+  const { player, reveal, room, ghost } = await sceneObjects()
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   const scene = new Scene()
   const camera = new PerspectiveCamera(27, 1, 0.1, 120)
-  const { player, reveal, room, ghost } = sceneObjects()
   scene.add(room, ghost)
+  const lid = room.getObjectByName('giftLid')!
+  const flames = room.getObjectByName('flames')!
+  const fire = room.getObjectByName('fire')!
   const ground = new Plane(new Vector3(0, 1, 0), 0)
   const ray = new Raycaster()
   const projection = new Vector3()
@@ -100,6 +141,10 @@ export function makeView(canvas: HTMLCanvasElement) {
   function draw(p: Point, lit: boolean, dt: number, t: number) {
     reveal.value = Math.min(1, reveal.value + (lit ? dt * 1.2 : 0))
     player.set(p.x, p.z)
+    lid.position.y = 0.846 + reveal.value * 0.52
+    lid.rotation.z = reveal.value * -0.23
+    flames.scale.y = 1 + 0.013 * Math.sin(t * 7)
+    fire.scale.y = 1 + 0.04 * Math.sin(t * 9)
     ghost.position.set(p.x, 1 + 0.065 * Math.sin(t * 3), p.z)
     const x = 0.045 * p.x,
       z = 0.06 * p.z
@@ -111,16 +156,15 @@ export function makeView(canvas: HTMLCanvasElement) {
     projection.set(...point).project(camera)
     return { x: ((1 + projection.x) * size.x) / 2, y: ((1 - projection.y) * size.y) / 2 }
   }
-  function floorPoint(x: number, y: number) {
+  function pick(x: number, y: number) {
     ray.setFromCamera(new Vector2((x * 2) / size.x - 1, 1 - (y * 2) / size.y), camera)
-    return ray.ray.intersectPlane(ground, new Vector3())
+    const hit = ray.intersectObjects(room.children, false)[0]?.object.name
+    const name = hit === 'giftLid' ? 'gift' : hit === 'flames' ? 'candles' : hit
+    return { name, point: ray.ray.intersectPlane(ground, new Vector3()) }
   }
   function dispose() {
-    for (const mesh of [room, ghost]) {
-      mesh.geometry.dispose()
-      mesh.material.dispose()
-    }
+    releaseModels(scene)
     renderer.dispose()
   }
-  return { resize, draw, project, floorPoint, dispose }
+  return { resize, draw, project, pick, dispose }
 }
