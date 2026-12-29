@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Phase 2 đã hoàn tất. Tiếp theo là Phase 3.** [Gothic Moonlight v01](art/references/README.md) đã được duyệt. Phase 3 dùng khối tạm để kiểm tra lối đi và tương tác.
+**Phase 3 đã hoàn tất. Tiếp theo là Phase 4.** [Gothic Moonlight v01](art/references/README.md) đã được duyệt. Giữ đường đi và ID tương tác đã thử khi thay khối tạm bằng GLB.
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -36,14 +36,21 @@
 
 ## Phase 3 — Thử một lượt khám phá bằng khối đơn giản
 
-Cần hoàn tất Phase 1 và 2 trước khi bắt đầu.
+Bản chạy thử dùng [bố cục và tọa độ tiếp cận](src/room/layout.ts) của Gothic Moonlight. Xem [hướng dẫn chạy](README.md).
 
-- [ ] 3.1 Tạo scene, camera nghiêng, renderer và một vòng lặp. Xử lý đổi kích thước, ẩn tab và giải phóng tài nguyên.
-- [ ] 3.2 Dựng sàn, tường, vật cản và các điểm tương tác bằng khối tạm theo bố cục đã duyệt. Giới hạn camera trong phòng.
-- [ ] 3.3 Cho bóng ma di chuyển bằng WASD, phím mũi tên và chạm hoặc nhấp vào sàn. Kiểm tra đường đến từng món và va chạm ở góc hẹp.
-- [ ] 3.4 Thử vùng sáng quanh nhân vật, mở lời nhắn bằng phím E hoặc chạm, dừng di chuyển khi đọc và mở quà bằng dữ liệu mẫu.
+- [x] 3.1 Tạo scene, camera nghiêng, renderer và một vòng lặp. Xử lý đổi kích thước, ẩn tab và giải phóng tài nguyên.
+- [x] 3.2 Dựng sàn, tường, vật cản và các điểm tương tác bằng khối tạm theo bố cục đã duyệt. Giới hạn camera trong phòng.
+- [x] 3.3 Cho bóng ma di chuyển bằng WASD, phím mũi tên và chạm hoặc nhấp vào sàn. Kiểm tra đường đến từng món và va chạm ở góc hẹp.
+- [x] 3.4 Thử vùng sáng quanh nhân vật, mở lời nhắn bằng phím E hoặc chạm, dừng di chuyển khi đọc và mở quà bằng dữ liệu mẫu.
 
 **Hoàn tất khi** có thể chơi trọn một lượt với 3 món bằng cả bàn phím và cảm ứng. Thử tìm món đầu trong 5–10 giây kể cả khi bí ngô không chứa lời nhắn.
+
+### Kết quả kiểm tra bản build Phase 3
+
+- `npm test` đạt 35/35. Kiểm tra đường từ cửa và từng trạm đến cả bảy điểm, tránh vật cản, trượt dọc cạnh và hủy đường đi khi đổi điều khiển.
+- Chromium với WebGL phần mềm, Playwright điều khiển bàn phím (960×660) và mô phỏng chạm (390×844) đều mở được ba lời nhắn và hộp quà. Mở thư đầu sau khoảng 2–4 giây kể từ khi tải bằng kịch bản biết trước vị trí, dù bí ngô không có nội dung. Cần đo lại với người mới ở Phase 7.
+- Chạm ngang 844×390 mở đủ sáu món và hộp quà. Mẫu năm món đã thử đổi chiều, chạm sàn, dừng khi đọc, đọc lại và tải lại hai lần. Mỗi lần khởi tạo có một canvas và một vòng lặp.
+- `npm run build` thành công. Vite cảnh báo tệp JS khoảng 587 kB sau rút gọn (151 kB gzip). Chromium ghi nhận khoảng 154 kB truyền qua mạng cho trang và tài nguyên khi mở mới trên Vite preview, chưa gồm GLB. Chưa đo FPS trên điện thoại thật.
 
 ## Phase 4 — Dựng và tích hợp model GLB
 

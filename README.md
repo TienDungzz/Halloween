@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Trạng thái:** Đã có trang giới thiệu tĩnh và logic thiệp độc lập với WebGL. Giao diện khám phá và gửi thiệp chưa được tích hợp.
+**Trạng thái:** Đã có bản thử khám phá phòng Gothic Moonlight với hình khối Three.js và thiệp mẫu. Model GLB, trình soạn thiệp và chia sẻ liên kết sẽ được triển khai ở các phase sau.
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -87,6 +87,22 @@ Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài the
 - `npm run typecheck` kiểm tra kiểu TypeScript.
 - `npm run build` kiểm tra kiểu và tạo bản phát hành trong `dist/`.
 - `npm run preview` phục vụ bản vừa build để kiểm tra cục bộ.
+
+## Chơi thử Phase 3
+
+Mở trang gốc sau khi chạy `npm run dev`. Dùng đường dẫn dưới đây để đổi thiệp mẫu. Tải lại trang sẽ bắt đầu lượt mới.
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `/` hoặc `/?sample=3` | Phong thư, cuốn sách và nến. Bí ngô chỉ để trang trí. |
+| `/?sample=5` | Thêm bí ngô và tranh |
+| `/?sample=6` | Đủ sáu món, gồm cả quả cầu trên bàn |
+
+- **Bàn phím** — Di chuyển bằng WASD hoặc phím mũi tên. Khi tên món hiện ở dưới cảnh, nhấn E. Nhấn Esc để đóng lời nhắn.
+- **Chuột và cảm ứng** — Chọn một ngôi sao để bóng ma tự đi đến vật thể và đọc lời nhắn, hoặc chọn điểm trống trên sàn để di chuyển. Chọn dấu ✓ để đọc lại.
+- Đọc đủ lời nhắn theo thứ tự bất kỳ, sau đó mở hộp quà giữa thảm để thắp sáng phòng. Nút ? hiển thị lời mở đầu và hướng dẫn.
+
+Bản thử dùng [hình khối tạm](src/room/) để kiểm tra đường đi và vùng sáng. Khi WebGL 2 không khả dụng, trang hiển thị nội dung dưới dạng văn bản.
 
 ## Dữ liệu và tiến độ đọc thiệp
 

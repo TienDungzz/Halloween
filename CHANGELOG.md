@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- Hoàn tất Phase 3 với phòng Gothic Moonlight bằng khối tạm Three.js, bóng ma điều khiển bằng phím hoặc chạm, tìm đường tránh vật cản, đọc thiệp và bật sáng khi mở quà. Thêm 10 kiểm thử di chuyển.
 - Hoàn tất Phase 2 với dữ liệu thiệp v1, kiểm tra đầu vào, tiến độ riêng cho từng lượt đọc và quy tắc mở quà. Thêm ba thiệp mẫu cùng kiểm thử Vitest chạy bằng `npm test`.
 - Hoàn tất Phase 1 với Gothic Moonlight v01, sáu điểm chứa lời nhắn và bản duyệt 2D ở bốn kích thước. Ghi quy trình nhánh theo phase.
 - Thêm [kế hoạch triển khai](implementation-plan.md) với đầu việc, phụ thuộc và tiêu chí hoàn thành từng giai đoạn.
