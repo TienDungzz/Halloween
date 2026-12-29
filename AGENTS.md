@@ -25,3 +25,7 @@
 
 - Trước khi dựng mô hình 3D, kiểm tra trạng thái và phiên bản mockup trong [art/references/README.md](art/references/README.md).
 - Chỉ dựng theo phiên bản người dùng đã xác nhận. Khi chưa chốt, giới hạn công việc tạo hình ở ảnh tham khảo, sơ đồ và mockup 2D.
+
+## Quy trình nhánh theo phase
+
+Tạo và đẩy nhánh `phase/<số>` từ `main` đã đồng bộ khi bắt đầu mỗi phase. Sau khi đạt tiêu chí hoàn thành, cập nhật kế hoạch, commit và đẩy nhánh phase. Merge vào `main`, đẩy và xác minh remote trước khi tạo, checkout và đẩy nhánh phase tiếp theo nếu còn.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gothic Moonlight · v01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#060619;color:#fff0cf;font:16px/1.45 system-ui}
+main{display:flex;align-items:center;justify-content:center;min-height:100svh;gap:3vw;padding:12px}
+figure{margin:0;position:relative;width:min(56vw,calc(100svh - 24px));aspect-ratio:1}
+img,svg{position:absolute;width:100%;height:100%}
+aside{width:min(36vw,400px)}
+small{color:#bca4ef;letter-spacing:.16em}
+h1{font:normal clamp(25px,4vw,44px) Georgia;margin:12px 0}
+nav{display:flex;gap:5px}
+button{cursor:pointer;border:1px solid #655780;border-radius:20px;background:transparent;color:inherit;min-height:44px;padding:0 11px;font-size:14px}
+[aria-pressed=true]{background:#ffcf86;color:#141224}
+p{color:#e1d8f5;margin-bottom:0}
+@media(max-aspect-ratio:1/1){main{flex-direction:column}figure,aside{width:min(100%,61svh)}}
+</style>
+<main>
+<figure>
+<img src="top.png" alt="Phòng Gothic Moonlight">
+<svg viewBox="0 0 1000 1000" aria-hidden="true">
+<path d="M500 820 L650 675 700 550 610 390 450 390 350 500 370 680 500 820 500 635 M350 500 L250 500"
+ fill="none" stroke="#85ffdc" stroke-width="6" stroke-dasharray="10 10"/>
+</svg>
+</figure>
+<aside>
+<small>GOTHIC MOONLIGHT · 01</small>
+<h1>Bản đồ khám phá</h1>
+<nav><button>Bố cục</button><button>Khởi đầu</button><button>Kết thiệp</button></nav>
+<p></p>
+</aside>
+</main>
+<script>
+const states = [
+ ['top','Bản đồ khám phá','1 Bí ngô · 2 Thư · 3 Quả cầu · 4 Sách · 5 Tranh · 6 Nến. Từ cửa (S), đi quanh thảm theo cả hai chiều. Hộp quà (★) mở sau khi đọc đủ.'],
+ ['dark','Một đốm sáng','Chạm vào bí ngô bên phải bóng ma để đọc lời nhắn đầu tiên.'],
+ ['lit','Gửi Minh Anh','Cảm ơn bạn đã thắp sáng những ngày bình thường của mình. Chúc bạn một Halloween thật ấm áp!']
+]
+const map = document.querySelector('svg')
+const buttons = document.querySelectorAll('button')
+const points = [[638,820],[265,645],[196,572],[278,360],[710,227],[790,350],[500,820],[500,550]]
+points.forEach(([x,y],i)=>{
+ const label = [1,2,3,4,5,6,'S','★'][i]
+ map.insertAdjacentHTML('beforeend',`<g transform="translate(${x} ${y})"><circle r="40" fill="#110d29" stroke="#ffda91" stroke-width="4"/><text y="15" text-anchor="middle" font-size="46" fill="white">${label}</text></g>`)
+})
+function show(i){
+ const [image,title,message] = states[i]
+ document.querySelector('img').src = image+'.png'
+ document.querySelector('h1').textContent = title
+ document.querySelector('p').textContent = message
+ map.style.display = i ? 'none' : 'block'
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+</script>
+</html>

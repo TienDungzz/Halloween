@@ -1,37 +1,31 @@
 # Mockup căn nhà Halloween
 
-**Trạng thái duyệt** — Chưa chốt. Chưa có ảnh mockup được duyệt để dựng 3D.
+**Đã duyệt ngày 2026-12-29** — Người dùng xác nhận [Gothic Moonlight v01, mockup 03](room-v01-gothic.png) cùng sáu món dưới đây. Hộp quà chỉ chứa lời chúc cuối.
 
-Lưu ảnh tham khảo và mockup 2D tại đây. Ghi nguồn ảnh tham khảo và đặt tên mockup theo phiên bản, chẳng hạn `room-v01-dark.webp` và `room-v01-lit.webp`. Giữ riêng từng phiên bản để đối chiếu khi chỉnh sửa.
+## Bố cục và vùng tương tác
 
-## Bố cục nháp v01
+Mở [bản duyệt 2D](gothic-v01/review.html) trong trình duyệt để chuyển giữa bản đồ, cảnh tối và cảnh sáng. Số trên bản đồ dùng để tra cứu, người nhận tự chọn thứ tự.
 
-Mặt bằng đề xuất cho một phòng, nhìn từ phía cửa vào. Sơ đồ dùng để thảo luận vị trí, chưa thể hiện tỉ lệ hay góc camera.
+| Điểm | ID | Vùng tiếp cận |
+| --- | --- | --- |
+| S | spawn | Cửa giữa cạnh dưới |
+| 1 | pumpkin | Bên phải cửa |
+| 2 | letter | Mép trước bàn bên trái |
+| 3 | crystal | Góc trái bàn, cạnh bút lông |
+| 4 | book | Sách mở trên kệ trái |
+| 5 | painting | Tranh trên tường sau, phía trên lò sưởi |
+| 6 | candles | Cụm nến trên bệ lò sưởi |
+| ★ | gift | Giữa thảm, chỉ mở sau khi đọc đủ các món có nội dung |
 
-```text
-┌────────────────── Cửa sổ ──────────────────┐
-│  Giá sách         Khung ảnh       Lò sưởi  │
-│  Cuốn sách                        Nến      │
-│                                            │
-│               Thảm + hộp quà               │
-│                                            │
-│  Bàn viết                         Bí ngô   │
-│  Phong thư        Bóng ma                  │
-└────────────────── Cửa vào ─────────────────┘
-```
+Giữ đường vòng quanh thảm và lối từ cửa tới hộp quà. Góc trên vẫn có phối cảnh, dùng để xác định vị trí tương đối. Góc chính diện làm rõ vòm và chiều cao kệ nhưng lược bớt tường bên. Giữ hai cửa sổ bên và sàn vát góc theo mockup 03.
 
-## Hai khung hình đề xuất để duyệt
+## Kiểm tra khung hình 2D
 
-- **Khám phá** — Camera nhìn nghiêng từ trên cao. Vùng sáng quanh bóng ma vừa đủ thấy bí ngô đầu tiên. Các món ở xa chỉ gợi vị trí bằng đốm sáng.
-- **Kết thiệp** — Giữ nguyên bố cục, lùi camera để thấy cả phòng. Ánh nến vàng cam hòa với ánh trăng xanh. Chừa khoảng trống cho lời chúc.
+Đã chuyển cả ba trạng thái trên Chromium ở 360×740, 390×844, 844×390 và 1440×900. Ảnh tải đủ, không tràn khung. Gợi ý và lời chúc mẫu nằm dưới ảnh khi dọc, bên cạnh khi ngang. Chưa thử trên thiết bị thật.
 
-## Khi duyệt
+Ở 360×740, tâm thư và quả cầu trên sơ đồ cách nhau khoảng 34 px. Khi dựng tương tác, cho chọn bằng hai nút riêng cao tối thiểu 44 px khi đến gần bàn. Áp dụng tương tự cho tranh và nến ở lò sưởi. Nếu bí ngô không có nội dung, chỉ hướng đến món gần nhất có lời nhắn.
 
-Kiểm tra đường đi tới từng món, tỉ lệ nhân vật với nội thất, độ rõ của vùng sáng và chỗ đặt lời nhắn trên màn hình dọc lẫn ngang. Sau khi người dùng xác nhận, cập nhật trạng thái ở đầu trang với liên kết tới bản được chọn, ngày duyệt và các điều chỉnh đã thống nhất.
-
-## Ba phương án v01 đang chờ duyệt
-
-Ảnh tạo bằng ImageGen. Nửa trái là lúc bắt đầu khám phá, nửa phải là khi cả phòng sáng đèn. Hai khung giữ cùng góc máy để so sánh ánh sáng.
+## Ba phương án ban đầu
 
 1. [Nhà giấy mùa thu](room-v01-paper.png) — Giấy cắt lớp, mái lá đỏ và ánh vàng như thiệp nổi.
 2. [Nhà gỗ ấm áp](room-v01-clay.png) — Khối bo tròn như đất sét, lò sưởi gạch và sàn gỗ tối.
@@ -39,7 +33,7 @@ Kiểm tra đường đi tới từng món, tỉ lệ nhân vật với nội th
 
 ## Gothic Moonlight v01 — Bộ ảnh tham chiếu
 
-ImageGen tạo sáu ảnh từ [mockup 03](room-v01-gothic.png). Ưu tiên mockup gốc khi các góc nhìn có khác biệt. Tỉ lệ và chi tiết khuất chỉ mang tính minh họa. Bộ ảnh đang chờ duyệt.
+ImageGen tạo sáu ảnh từ [mockup 03](room-v01-gothic.png). Ưu tiên mockup gốc khi các góc nhìn có khác biệt. Tỉ lệ và chi tiết khuất chỉ mang tính minh họa.
 
 | Khám phá | Kết thiệp |
 | --- | --- |

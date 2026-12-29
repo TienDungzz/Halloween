@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Hiện tại ở Phase 1.** Gothic Moonlight là hướng được ưu tiên. Chỉ bắt đầu dựng 3D, kể cả mô hình khối thử nghiệm, sau khi người dùng duyệt phiên bản cụ thể theo [AGENTS.md](AGENTS.md). Phase 2 có thể tiến hành trong lúc chờ duyệt.
+**Phase 1 đã hoàn tất. Tiếp theo là Phase 2.** [Gothic Moonlight v01](art/references/README.md) đã được duyệt. Bắt đầu dựng 3D ở Phase 3 sau khi hoàn tất logic thiệp.
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -16,10 +16,10 @@
 
 ## Phase 1 — Chốt mockup 2D
 
-- [ ] 1.1 Đối chiếu [mockup gốc](art/references/room-v01-gothic.png) với góc trên và chính diện. Đánh dấu lối đi, điểm xuất phát, vùng tương tác và vị trí hộp quà.
-- [ ] 1.2 Chốt sáu món có thể chứa lời nhắn. Giữ bí ngô, sách, tranh, nến và thư. Đề xuất quả cầu trên bàn làm món thứ sáu. Hộp quà dành riêng cho lời chúc cuối.
-- [ ] 1.3 Thử khung hình dọc và ngang ở cả hai trạng thái sáng, tối. Kiểm tra người nhận nhìn thấy gợi ý đầu tiên và đọc được lời chúc cuối.
-- [ ] 1.4 Sau khi người dùng xác nhận, ghi tên phiên bản, đường dẫn ảnh, ngày duyệt và điều chỉnh vào [hồ sơ duyệt cảnh](art/references/README.md).
+- [x] 1.1 Đối chiếu [mockup gốc](art/references/room-v01-gothic.png) với góc trên và chính diện. Đánh dấu lối đi, điểm xuất phát, vùng tương tác và vị trí hộp quà.
+- [x] 1.2 Chốt sáu món có thể chứa lời nhắn. Giữ bí ngô, sách, tranh, nến và thư. Chọn quả cầu trên bàn làm món thứ sáu. Hộp quà dành riêng cho lời chúc cuối.
+- [x] 1.3 Thử khung hình dọc và ngang ở cả hai trạng thái sáng, tối. Kiểm tra người nhận nhìn thấy gợi ý đầu tiên và đọc được lời chúc cuối.
+- [x] 1.4 Sau khi người dùng xác nhận, ghi tên phiên bản, đường dẫn ảnh, ngày duyệt và điều chỉnh vào [hồ sơ duyệt cảnh](art/references/README.md).
 
 **Hoàn tất khi** có bản được duyệt và xác định được ảnh ưu tiên nếu các góc nhìn khác nhau.
 

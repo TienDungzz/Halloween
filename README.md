@@ -11,7 +11,7 @@ Người gửi giấu những lời nhắn dành cho người thân trong một 
 
 ## Phạm vi đề xuất cho bản đầu
 
-Xem [bố cục nháp và trạng thái duyệt mockup](art/references/README.md) trước khi dựng mô hình 3D.
+Xem [bố cục Gothic Moonlight v01 đã duyệt](art/references/README.md) trước khi dựng mô hình 3D.
 
 Dùng **một căn phòng duy nhất** trong căn nhà nhỏ kiểu mô hình thu nhỏ (diorama). Các góc phòng có dấu hiệu riêng để người nhận dễ định hướng trong bóng tối. Một phòng cũng cho phép camera thu trọn mọi món đồ ở cảnh kết và giúp giới hạn dung lượng tải trên điện thoại.
 

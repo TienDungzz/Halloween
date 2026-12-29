@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- Hoàn tất Phase 1 với Gothic Moonlight v01, sáu điểm chứa lời nhắn và bản duyệt 2D ở bốn kích thước. Ghi quy trình nhánh theo phase.
 - Thêm [kế hoạch triển khai](implementation-plan.md) với đầu việc, phụ thuộc và tiêu chí hoàn thành từng giai đoạn.
 - Bổ sung sáu ảnh tham chiếu Gothic Moonlight trong `art/references/gothic-v01/`.
 - Thêm ba mockup 2D v01 vào `art/references/`, mỗi bản gồm cảnh tối và cảnh sáng để duyệt.
