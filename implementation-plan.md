@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Đã hoàn tất Phase 6. Tiếp theo là Phase 7, kiểm thử trên thiết bị thật và chuẩn bị phát hành.** Phòng [Gothic Moonlight v01](art/references/README.md) và ngoại cảnh [Đảo bay v01](art/references/island-v01/README.md) dùng ba [model GLB](art/models/README.md).
+**Phase 7 đang kiểm chứng trên thiết bị thật.** Đã hoàn tất các kiểm tra tự động. Bản sửa di chuyển được đưa lên `main` sớm để thử trên Vercel. Chưa xác nhận sẵn sàng phát hành. Phòng [Gothic Moonlight v01](art/references/README.md) và ngoại cảnh [Đảo bay v01](art/references/island-v01/README.md) dùng ba [model GLB](art/models/README.md).
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -136,12 +136,37 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 
 ## Phase 7 — Kiểm thử và phát hành
 
-Cần hoàn tất luồng gửi và nhận ở Phase 6.
+Xem [hướng dẫn kiểm tra, triển khai và khôi phục](release.md). Các mục còn mở cần số đo trên điện thoại thật và quan sát người nhận lần đầu.
 
-- [ ] 7.1 Chạy `npm ci`, kiểm thử Phase 2, `npm run build` và `npm run preview`. Kiểm tra lỗi console và tài nguyên tải thất bại.
+- [x] 7.1 Chạy `npm ci`, kiểm thử Phase 2, `npm run build` và `npm run preview`. Kiểm tra lỗi console và tài nguyên tải thất bại.
 - [ ] 7.2 Thử tạo, gửi và đọc thiệp 3 và 6 món trên máy tính và điện thoại thật. Kiểm tra xoay màn hình, tiếng Việt dài, mạng chậm, đọc nhanh và mở lại.
 - [ ] 7.3 Đo tải khi tắt cache, FPS lúc tối và sáng, bộ nhớ sau nhiều lượt. Ghi thiết bị, trình duyệt và kết quả theo [ngân sách dự án](README.md). Mục tiêu tải đầu ≤ 4 MB, tổng ≤ 8 MB, mobile ≥ 30 FPS.
 - [ ] 7.4 Thử với người nhận lần đầu, ghi thời gian tìm món đầu và hoàn thành thiệp. Mục tiêu 2–3 phút cho cả lượt. Điều chỉnh gợi ý nếu người dùng bị kẹt.
-- [ ] 7.5 Sửa lỗi chặn luồng, kiểm tra lại, ghi giới hạn còn tồn tại và chuẩn bị hướng dẫn triển khai, khôi phục phiên bản trước.
+- [x] 7.5 Sửa lỗi chặn luồng, kiểm tra lại, ghi giới hạn còn tồn tại và chuẩn bị hướng dẫn triển khai, khôi phục phiên bản trước.
 
 **Sẵn sàng phát hành khi** luồng gửi nhận và đọc nhanh đã đạt trên thiết bị mục tiêu, có số đo đối chiếu ngân sách và không còn lỗi làm mất hoặc hiển thị sai lời nhắn.
+
+### Kết quả kiểm tra Phase 7 trên máy đám mây
+
+**7.1 và 7.2** — Debian 13, 4 CPU theo hạn mức, Node.js 24.22.3, Chromium 156.0.8078.79, SwiftShader. Đã cài sạch với `npm ci`, chạy `npm test` đạt 105/105, `npm run check:models`, `npm run build` và `npm run preview`. Không có lỗi console hay tài nguyên tải thất bại trong các lượt kiểm tra trình duyệt cuối.
+
+- `npm run test:browser` kiểm tra hai chiều giữa phiên máy tính 1024×680 và phiên cảm ứng mô phỏng 390×844. Kịch bản chức năng dùng giảm chuyển động và DPR 0,65. Thiệp 3 món được mở trên mạng giả lập 1,5 Mbps, độ trễ 150 ms và xoay sang 844×390. Thiệp 6 món đi chiều ngược lại.
+- Kiểm tra tên dài 40 ký tự, tiếng Việt, emoji, xuống dòng và nội dung có thẻ HTML. Bản xem trước đã đọc một món, người nhận bắt đầu từ 0, đọc đủ nội dung theo thứ tự khác, mở quà rồi đọc lại. Tải lại về 0, bản HTML có đủ nội dung, liên kết bị cắt hiện thông báo lỗi. Chưa chuyển qua ứng dụng nhắn tin trên hai thiết bị thật.
+
+**7.3** — `npm run test:profile` chạy bản mẫu 3 món có số đo, bật chuyển động, tắt cache, khung 390×844, canvas 390×730 và DPR 1.
+
+| Hạng mục | Kết quả |
+| --- | --- |
+| Tải qua mạng trước khi điều khiển | 1.210.501 byte theo Performance API, dưới 4 MB |
+| Ba GLB trên đĩa | 1.022.160 byte, 61.181 tam giác |
+| Toàn bộ tệp trong `dist` trước nén HTTP | 2.036.943 byte, dưới 8 MB |
+| Phòng tối, 20 khoảng khung liên tiếp | 1,40 FPS, 712,47 ms/khung |
+| Phòng sáng, 20 khoảng khung liên tiếp | 1,55 FPS, 644,97 ms/khung |
+| Three.js khi ở trong phòng | 19 draw calls, 30.153 tam giác, 19 geometry và 0 texture |
+| Heap JavaScript sau thu gom rác qua 3 lượt | 4.581.228 → 4.604.824 → 4.617.216 byte |
+
+Ba lượt đi qua phong thư, sách, nến và hộp quà trong cùng phiên. Số geometry và texture giữ nguyên. Heap tăng khoảng 36 kB, cần đo lâu hơn để kết luận. Ở phép thử ban đầu, hạ DPR từ 1 xuống 0,65 làm tốc độ cảnh tối trên SwiftShader tăng từ 2,53 lên 3,46 FPS. Không hạ mặc định độ phân giải của người nhận. Kết quả dựng hình bằng CPU thấp hơn 30 FPS và dao động theo tải máy. Vẫn cần đo trên GPU điện thoại.
+
+**7.4 và 7.5** — Người dùng báo phải thử cả bốn hướng để thoát khỏi vật cản. Đã đóng khe cụt giữa ghế và tường trái, thêm trượt sang mép trống khi giữ một phím, chia bước nhỏ cho khung hình chậm. Quét bốn hướng trên lưới cách nhau 0,2 đơn vị trong phòng và thử tại sáu món cùng hộp quà. Đã sửa thêm lỗi sự kiện đóng hộp thoại hủy lệnh di chuyển vừa nhập. Thử đóng phong thư rồi chọn sách ngay trong cùng lượt xử lý, trước khi sửa dừng ở 1/3, sau khi sửa hiện sách ở 2/3.
+
+Chưa có thời gian tìm món đầu và mở quà của người nhận mới. Kịch bản đo FPS cố ý đứng chờ và biết trước vị trí vật thể nên không dùng thời lượng đó để đánh giá trải nghiệm 2–3 phút. Giữ gợi ý sau 16 giây cho đến khi có quan sát thực tế.

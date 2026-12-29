@@ -240,5 +240,5 @@ export async function makeView(canvas: HTMLCanvasElement, exterior = true) {
     releaseModels(scene)
     renderer.dispose()
   }
-  return { resize, draw, project, pick, dispose, duration, remember }
+  return { resize, draw, project, pick, dispose, duration, remember, info: renderer.info }
 }

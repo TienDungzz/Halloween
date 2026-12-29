@@ -13,7 +13,9 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "models": "node art/models/build.mjs",
-    "check:models": "node art/models/check.mjs"
+    "check:models": "node art/models/check.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:profile": "node tests/profile.mjs"
   },
   "dependencies": {
     "three": "^0.188.0"
@@ -24,6 +26,7 @@
     "@types/three": "^0.188.0",
     "gltf-validator": "^2.0.0-dev.3.10",
     "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^4.1.12"

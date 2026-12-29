@@ -721,3 +721,20 @@ dialog.wish #note {
   header:has(#create:not([hidden])) h1 {display: none;}
   header:has(#create:not([hidden])) {justify-content: space-between; gap: 3px; padding-inline: 6px;}
 }
+
+#measure {
+  font-size: 13px;
+  white-space: nowrap;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+  background: #141028db;
+  color: var(--gold);
+}
+@media (max-width: 620px) {
+  header:has(#measure) h1 span {display: none;}
+}
+@media (max-width: 365px) {
+  header:has(#measure) h1 {display: none;}
+}

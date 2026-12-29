@@ -5,6 +5,7 @@ import { Finale, Guidance } from './room/discovery'
 import { distance, targets, type TargetId } from './room/layout'
 import { Entrance, firstStop } from './room/entrance'
 import { Motion } from './room/motion'
+import type { Trial } from './room/metrics'
 import type { makeView } from './room/view'
 
 type View = Awaited<ReturnType<typeof makeView>>
@@ -20,6 +21,7 @@ const markers = document.querySelector('#markers')!
 const hint = document.querySelector('#hint')!
 const quick = document.querySelector<HTMLButtonElement>('#quick')!
 const params = new URLSearchParams(location.search)
+let trial: Trial | undefined
 let card: Card
 let session: ReturnType<typeof createSession>
 const motion = new Motion()
@@ -82,6 +84,7 @@ function interact(id: TargetId, trigger = pins.get(id)) {
   motion.stop()
   if (!rereading) refresh()
   if (id !== 'gift') {
+    trial?.opened(false)
     show(targets[id].name, text, trigger ?? null)
   } else if (rereading) {
     presentWish(trigger ?? null)
@@ -189,6 +192,7 @@ function positionPins(view: View) {
 function prepareEntrance(resume: () => void) {
   motion.position = firstStop(card.messages.map(({ id }) => id))
   if (reducedMotion.matches) {
+    trial?.start()
     entrance.finish()
     return
   }
@@ -199,11 +203,13 @@ function prepareEntrance(resume: () => void) {
   function play() {
     if (!entrance.waiting) return
     if (document.activeElement === enter) skip.focus({ preventScroll: true })
+    trial?.start()
     entrance.begin()
     document.body.classList.remove('waiting')
     resume()
   }
   function finish() {
+    trial?.start()
     entrance.finish()
     document.body.classList.remove('waiting')
     resume()
@@ -259,7 +265,9 @@ function playFrame(view: View, delta: number, elapsed: number, dirty: boolean) {
     updateActions()
     positionPins(view)
   }
+  trial?.frame(delta, finale.progress, !reducedMotion.matches && !animating)
   if (complete) {
+    trial?.opened(true)
     document.body.classList.remove('celebrating')
     hint.textContent = '✦  Chọn dấu ✓ để đọc lại'
     presentWish(giftTrigger)
@@ -299,7 +307,8 @@ function start(view: View) {
   }
   function resume() {
     cancelAnimationFrame(frame)
-    motion.stop()
+    // A delayed dialog close must not cancel the next movement command.
+    if (document.hidden) motion.stop()
     last = 0
     if (!document.hidden) frame = requestAnimationFrame(draw)
   }
@@ -371,6 +380,22 @@ function showText(reason: string) {
   main.tabIndex = 0
 }
 
+function measurementButton(view: View, measurement: Trial) {
+  const button = document.createElement('button')
+  button.id = 'measure'
+  button.textContent = 'Số đo'
+  button.addEventListener(
+    'click',
+    () => {
+      if (revealing()) return
+      motion.stop()
+      show('Số đo tại máy', measurement.report(view.info, canvas), button)
+    },
+    options,
+  )
+  document.querySelector('#create')!.replaceWith(button)
+}
+
 async function init() {
   if (params.get('mode') === 'read') return showText('Đọc nhanh')
   if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) {
@@ -393,9 +418,14 @@ async function init() {
   try {
     const { makeView } = await import('./room/view')
     if (controller.signal.aborted) return
+    if (params.get('qa') === '1') {
+      const { Trial } = await import('./room/metrics')
+      trial = new Trial()
+    }
     const view = await makeView(canvas, !reducedMotion.matches)
     if (controller.signal.aborted) return view.dispose()
     document.body.classList.remove('loading')
+    if (trial) measurementButton(view, trial)
     dispose = start(view)
   } catch (error) {
     console.error(error)

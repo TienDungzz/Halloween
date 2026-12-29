@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+- Sửa lỗi bóng ma đứng yên khi giữ một phím hướng vào đồ vật. Bóng ma lướt theo mép trống, tránh khe cụt giữa ghế và tường trái. Tách bước di chuyển khi khung hình chậm và giữ lệnh mới nếu người nhận chọn món ngay sau khi đóng lời nhắn.
+- Thêm chế độ `?qa=1` để xem số đo tại máy, các kiểm thử va chạm và hai lệnh kiểm tra trình duyệt, tải, bộ nhớ, FPS. Playwright chỉ dùng khi phát triển.
+- Cập nhật trạng thái Phase 7, kết quả chạy thử, hướng dẫn kiểm tra trên điện thoại, triển khai Vercel và khôi phục bản trước trong `release.md`.
+
 - Hoàn tất Phase 6. Thêm **Tạo thiệp** với ba bước, chọn 3–6 món, báo lỗi từng ô và giữ nội dung khi quay lại sửa. Bản xem trước dùng màn hình người nhận với tiến độ riêng. Khi bật giảm chuyển động, cảnh đứng yên không cần vẽ lại liên tục.
 - Thêm liên kết chứa nội dung thiệp sau dấu `#`, sao chép tự động hoặc thủ công, hạn đọc tùy chọn 7 hoặc 30 ngày. Báo lỗi khi link hỏng hoặc hết hạn. Không dùng dịch vụ lưu thiệp.
 - Cập nhật README và kế hoạch với hướng dẫn gửi thiệp, giới hạn quyền riêng tư, ảnh màn hình và kết quả kiểm thử Phase 6.

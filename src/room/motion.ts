@@ -1,6 +1,7 @@
 import {
   clearLine,
   distance,
+  insideRoom,
   route,
   spawn,
   targets,
@@ -18,6 +19,33 @@ const axes: Record<string, [number, number]> = {
   KeyA: [-1, 0],
   ArrowRight: [1, 0],
   KeyD: [1, 0],
+}
+
+// Scan both edges along the face of the obstacle. Only use a side that
+// can be reached without crossing another object and has space ahead.
+function slide(p: Point, dx: number, dz: number, step: number) {
+  if (!insideRoom(p.x + dx * step, p.z + dz * step)) return false
+  let best = Infinity
+  let offset = 0
+  for (const side of [-1, 1]) {
+    for (let i = 1; i <= 80; i++) {
+      const shift = i * 0.05 * side
+      const x = p.x + shift * dz
+      const z = p.z - shift * dx
+      if (!walkable(x, z)) break
+      if (!walkable(x + dx * 0.3, z + dz * 0.3)) continue
+      const cost = Math.abs(shift) + 0.04 * Math.hypot(x, z)
+      if (cost < best) {
+        best = cost
+        offset = side * Math.min(step, Math.abs(shift))
+      }
+      break
+    }
+  }
+  if (!offset) return false
+  p.x += offset * dz
+  p.z -= offset * dx
+  return true
 }
 
 export class Motion {
@@ -54,19 +82,42 @@ export class Motion {
   }
 
   update(dt: number): TargetId | undefined {
-    const p = this.position
-    const step = Math.min(dt, 0.06) * 4.6
-    if (this.keys.size) {
-      let x = 0,
-        z = 0
-      for (const code of this.keys) {
-        x += axes[code][0]
-        z += axes[code][1]
-      }
-      const amount = step / (Math.hypot(x, z) || 1)
-      if (walkable(p.x + x * amount, p.z)) p.x += x * amount
-      if (walkable(p.x, p.z + z * amount)) p.z += z * amount
+    // Keep collision checks small even if a mobile frame takes over 60 ms.
+    let time = Math.min(dt, 0.25)
+    while (time > 1e-8 && (this.keys.size || this.path.length)) {
+      const slice = Math.min(time, 0.04)
+      const arrived = this.advance(slice * 4.6)
+      if (arrived) return arrived
+      time -= slice
     }
+  }
+
+  private steer(step: number) {
+    let x = 0,
+      z = 0
+    for (const code of this.keys) {
+      x += axes[code][0]
+      z += axes[code][1]
+    }
+    x = Math.sign(x)
+    z = Math.sign(z)
+    const p = this.position
+    const amount = step / (Math.hypot(x, z) || 1)
+    const moveX = x && walkable(p.x + x * amount, p.z)
+    if (moveX) p.x += x * amount
+    const moveZ = z && walkable(p.x, p.z + z * amount)
+    if (moveZ) p.z += z * amount
+    if (moveX || moveZ || (x && z)) return
+    if (x && slide(p, x, 0, step)) return
+    if (z) slide(p, 0, z, step)
+  }
+
+  private advance(step: number): TargetId | undefined {
+    if (this.keys.size) {
+      this.steer(step)
+      return
+    }
+    const p = this.position
     const next = this.path[0]
     if (!next) return
     const d = distance(p, next)

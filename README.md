@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Bản thử sau Phase 6** — Chọn **Tạo thiệp** trên đảo bay để soạn thiệp riêng. Người nhận có thể khám phá phòng Gothic Moonlight bằng bóng ma hoặc chọn **Đọc nhanh**. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md).
+**Bản thử Phase 7** — Chọn **Tạo thiệp** trên đảo bay để soạn thiệp riêng. Người nhận có thể khám phá phòng Gothic Moonlight bằng bóng ma hoặc chọn **Đọc nhanh**. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md).
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -50,7 +50,7 @@ Thiệp có **3–6 lời nhắn và một lời chúc cuối**. Ví dụ trên 
 
 ## Điều khiển và khả năng tiếp cận
 
-- **Máy tính** — Di chuyển bằng WASD, phím mũi tên hoặc nhấp vào sàn. Nhấn E hoặc nhấp vào món đồ để mở.
+- **Máy tính** — Di chuyển bằng WASD, phím mũi tên hoặc nhấp vào sàn. Khi giữ một phím hướng vào đồ vật, bóng ma lướt dọc mép trống rồi tiếp tục theo hướng đã chọn. Thả phím để dừng. Nhấn E hoặc nhấp vào món đồ để mở.
 - **Điện thoại** — Chạm vào sàn để di chuyển, chạm vào món đồ để đọc. Camera tự theo nhân vật.
 - **Khi mất phương hướng** — Sau 16 giây khám phá mà chưa đọc thêm lời nhắn, ngôi sao trên món chưa mở gần nhất sẽ sáng lên. Khi chỉ còn hộp quà, ngôi sao chỉ đến hộp quà.
 - **Đọc nhanh** — Xem toàn bộ thiệp, kể cả lời chúc cuối, mà vẫn giữ nguyên tiến độ khám phá. Đóng thiệp để quay lại cảnh đang xem.
@@ -71,6 +71,12 @@ Dung lượng tải ban đầu và GLB đều nằm trong tổng 8 MB. Ảnh ho�
 
 Ba model đảo bay, phòng và bóng ma có tổng dung lượng **1.022.160 byte** sau nén Meshopt. Cảnh dùng màu tại đỉnh và shader cho ánh sáng, không tải ảnh texture. Xem [số đo và quy trình dựng lại GLB](art/models/README.md).
 
+## Kiểm tra trước khi phát hành
+
+Xem [cách chạy kiểm thử, đo trên điện thoại và khôi phục bản phát hành](release.md) cùng [kết quả Phase 7](implementation-plan.md#phase-7--kiểm-thử-và-phát-hành).
+
+Mở `/?sample=6&qa=1` để thử. Sau khi mở quà, đóng lời chúc và di chuyển thêm trong phòng sáng. Chọn **Số đo** để xem thời gian tìm món đầu, thời gian đến lời chúc, FPS và thống kê WebGL ngay trên máy. Trang không gửi các số đo này đi.
+
 ## Những điều cần kiểm chứng bằng bản mẫu
 
 - Người lần đầu mở thiệp có tìm được món đầu tiên mà không cần hướng dẫn dài không?
@@ -84,6 +90,8 @@ Ba model đảo bay, phòng và bóng ma có tổng dung lượng **1.022.160 by
 Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài theo lockfile rồi `npm run dev` để mở máy chủ Vite.
 
 - `npm test` chạy Vitest một lần trong Node.js, không cần trình duyệt hoặc WebGL.
+- `npm run test:browser` thử tạo, xem trước, mở thiệp và đọc lại trên Chromium khi Vite preview đang chạy.
+- `npm run test:profile` đo tải lạnh, FPS và bộ nhớ qua ba lượt khám phá trên cùng bản preview.
 - `npm run models` tạo lại ba GLB từ mã dựng trong [art/models](art/models/README.md).
 - `npm run check:models` tải lại GLB, kiểm tra hình học, tên node và giới hạn 5 MB.
 - `npm run typecheck` kiểm tra kiểu TypeScript.

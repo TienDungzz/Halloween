@@ -10,7 +10,8 @@ export const footprints = {
   shelf: [-4, -3.65, 2.84, 1.65],
   hearth: [4, -3.65, 2.94, 1.65],
   desk: [-4.36, 1.45, 2.28, 1.68],
-  stool: [-3.9, 2.65, 0.84, 0.84],
+  // Close the blind pocket between the stool, desk and left wall.
+  stool: [-4.44, 2.65, 1.92, 0.84],
   pumpkin: [1.94, 3.32, 1.18, 1.1],
   gift: [0, 0, 1.58, 1.58],
 } as const
@@ -36,8 +37,12 @@ const obstacles = Object.values(footprints)
 const radius = 0.32
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z)
 
+export function insideRoom(x: number, z: number) {
+  return Math.abs(x) <= 5.35 && Math.abs(z) <= 4.15 && Math.abs(x) + z <= 8.45
+}
+
 export function walkable(x: number, z: number) {
-  if (Math.abs(x) > 5.35 || Math.abs(z) > 4.15 || Math.abs(x) + z > 8.45) return false
+  if (!insideRoom(x, z)) return false
   for (const [cx, cz, w, d] of obstacles) {
     if (Math.abs(x - cx) < w / 2 + radius && Math.abs(z - cz) < d / 2 + radius) return false
   }
