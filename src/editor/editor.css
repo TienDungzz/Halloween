@@ -1,0 +1,377 @@
+.editor {
+  --muted: #cfc4de;
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow: auto;
+  padding-bottom: 5vh;
+}
+.editor .night {
+  position: fixed;
+}
+.editor .night::before {
+  left: 10%;
+  top: 16%;
+  font-size: min(8vw, 80px);
+}
+.editor header {
+  position: static;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+.editor h1 span {
+  display: inline;
+}
+.editor a {
+  color: var(--gold);
+  text-decoration: none;
+  padding: 10px 0;
+}
+.editor a:hover {
+  text-decoration: underline;
+}
+.studio {
+  width: min(1150px, 94vw);
+  margin: 0 auto;
+  min-height: calc(90dvh - 65px);
+  display: grid;
+  grid-template-columns: 1fr minmax(500px, 54%);
+  align-items: center;
+  gap: 2vw;
+  padding-block: 30px;
+}
+.studio aside {
+  position: sticky;
+  top: 8vh;
+  align-self: start;
+  margin-block: auto;
+  text-align: center;
+  min-width: 0;
+  pointer-events: none;
+}
+.cottage {
+  width: 100%;
+  height: min(65dvh, 590px);
+  object-fit: contain;
+  filter: drop-shadow(0 14px 40px #ad73ff40);
+}
+.inscription {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--gold);
+  text-shadow: 0 2px 8px #18092b;
+}
+#personal {
+  font:
+    italic 24px/1.25 Georgia,
+    serif;
+  margin: 0;
+  max-width: 80%;
+}
+#composer,
+.editor dialog {
+  border: 1px solid #c994ce55;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #2a1d48f7, #15112afc 85%);
+  box-shadow:
+    0 22px 65px #09051e80,
+    inset 0 1px 0 #ffe5db15;
+  padding: clamp(22px, 3.2vw, 46px);
+}
+.editor [hidden] {
+  display: none !important;
+}
+.editor ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.editor li {
+  flex: 1;
+}
+.editor li::before {
+  content: '';
+  display: block;
+  height: 3px;
+  margin-bottom: 8px;
+  background: #57466e;
+  border-radius: 6px;
+}
+.editor li[aria-current='step'] {
+  color: var(--gold);
+  font-weight: 600;
+}
+.editor li[aria-current='step']::before {
+  background: var(--gold);
+  box-shadow: 0 0 12px #ffb16077;
+}
+.editor li.done::before {
+  background: #c39479;
+}
+.editor h2 {
+  font-size: clamp(29px, 3vw, 40px);
+  margin: 0;
+  line-height: 1.2;
+}
+.editor h2:focus {
+  outline: none;
+}
+.editor p {
+  font-size: 15px;
+  margin: 10px 0 20px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+#personal {
+  color: var(--gold);
+}
+.editor .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.editor label {
+  display: block;
+  font-weight: 500;
+  margin-top: 18px;
+  font-size: 15px;
+  min-width: 0;
+}
+.editor input,
+.editor textarea,
+.editor select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  background: #100d23b8;
+  color: #fff3df;
+  font:
+    400 16px/1.45 system-ui,
+    sans-serif;
+  border: 1px solid #645078;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.editor textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.editor input::placeholder,
+.editor textarea::placeholder {
+  color: #aaa0be;
+}
+.editor :is(input, select, textarea):focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.editor .length {
+  float: right;
+  color: #b6a7ce;
+  font-size: 12px;
+  margin-top: 2px;
+  font-weight: 400;
+}
+.editor .error,
+.editor #failure {
+  color: #ffad9e;
+}
+.editor [aria-invalid] {
+  border-color: #ffad9e;
+}
+.editor small:not(:empty) {
+  display: block;
+  margin-top: 5px;
+}
+.editor .privacy,
+#selection {
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+#failure:empty {
+  display: none;
+}
+#items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.editor button {
+  min-height: 46px;
+  padding: 10px 20px;
+  background: #201736;
+  color: #ffdfaa;
+  border: 1px solid #9f81b780;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+}
+#items button {
+  border-radius: 12px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 3px;
+  color: var(--muted);
+}
+#items svg {
+  width: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#items [aria-pressed='true'] {
+  color: var(--gold);
+  border-color: #ffcf84;
+  background: #533445;
+}
+.commands {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#back,
+#edit {
+  padding-inline: 2px;
+  margin-right: auto;
+  background: transparent;
+  border-color: transparent;
+}
+.editor .gold {
+  background: linear-gradient(#ffe9b6, #ffbe74);
+  color: #281731;
+  font-weight: 650;
+  border-color: #ffeeba;
+}
+.editor button:hover {
+  filter: brightness(1.2);
+  border-color: var(--gold);
+}
+#back[hidden] ~ #next {
+  margin-left: auto;
+}
+.editor:has(dialog[open]) {
+  overflow: hidden;
+}
+.editor #trial {
+  padding: 0;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  background: #0d0920;
+}
+#trial[open] {
+  display: flex;
+  flex-direction: column;
+}
+#trial div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4vw;
+  border-bottom: 1px solid var(--edge);
+}
+#trial iframe {
+  border: none;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+#share {
+  width: min(94vw, 470px);
+}
+#share .star {
+  font-size: 30px;
+  color: var(--gold);
+}
+#share button {
+  display: block;
+  margin: 8px auto 0;
+}
+#share h2 {
+  font-size: 30px;
+}
+#share input {
+  text-overflow: ellipsis;
+}
+#copied {
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .editor .night::before {
+    top: 6vh;
+  }
+  .studio {
+    display: block;
+    width: min(94vw, 580px);
+    padding-top: 0;
+  }
+  .studio aside {
+    position: static;
+  }
+  .cottage {
+    height: clamp(120px, 20dvh, 190px);
+  }
+  .inscription {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .editor header {
+    padding: 10px 16px 0;
+    font-size: 14px;
+  }
+  #composer {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+  .editor ol {
+    gap: 6px;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .editor .pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .editor label {
+    margin-top: 12px;
+  }
+  .editor button {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .commands {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #items button {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+  }
+  #back:has(+ #preview:not([hidden])) {
+    width: 100%;
+    text-align: left;
+  }
+  #preview,
+  #preview:not([hidden]) + #next {
+    flex: 1;
+  }
+}

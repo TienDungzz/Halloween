@@ -674,3 +674,50 @@ dialog.wish #note {
   #title { font-size: 23px; margin-bottom: 8px; }
   dialog button { margin-top: 12px; }
 }
+
+.boot > :not(.night) {
+  visibility: hidden;
+}
+#create, .problem a {
+  pointer-events: auto;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--gold);
+  color: #291835;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#create[hidden] {display: none;}
+#create:hover, .problem a:hover {background: #ffedc6;}
+#dedication {overflow-wrap: anywhere;}
+.problem {
+  display: grid;
+  grid-template-rows: 1fr;
+  place-items: center;
+  text-align: center;
+}
+.problem main {
+  width: min(440px, 90vw);
+  background: #191331ed;
+  padding: 28px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+}
+.problem h1 {
+  display: block;
+  font-size: 28px;
+  color: var(--gold);
+}
+@media (max-width: 620px) {
+  header:has(#create:not([hidden])) h1 span {display: none;}
+  #create {padding: 0 11px; font-size: 13px;}
+}
+@media (max-width: 365px) {
+  header:has(#create:not([hidden])) h1 {display: none;}
+  header:has(#create:not([hidden])) {justify-content: space-between; gap: 3px; padding-inline: 6px;}
+}

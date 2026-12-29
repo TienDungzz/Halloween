@@ -1,8 +1,7 @@
-import { sampleCards } from './ecard/samples'
+import type { Card } from './ecard/card'
 import { createSession } from './ecard/session'
 import { letter, reader } from './ecard/reader'
 import { Finale, Guidance } from './room/discovery'
-import { sky } from './night'
 import { distance, targets, type TargetId } from './room/layout'
 import { Entrance, firstStop } from './room/entrance'
 import { Motion } from './room/motion'
@@ -21,15 +20,14 @@ const markers = document.querySelector('#markers')!
 const hint = document.querySelector('#hint')!
 const quick = document.querySelector<HTMLButtonElement>('#quick')!
 const params = new URLSearchParams(location.search)
-const size = params.get('sample')
-const card = sampleCards[size === '5' ? 5 : size === '6' ? 6 : 3]
-const session = createSession(card)
+let card: Card
+let session: ReturnType<typeof createSession>
 const motion = new Motion()
-const active: TargetId[] = card.messages.map((item) => item.id)
+const active: TargetId[] = []
 const pins = new Map<TargetId, HTMLButtonElement>()
 const controller = new AbortController()
 const options = { signal: controller.signal }
-let progress = session.progress
+let progress: typeof session.progress
 let lastActions = ''
 
 const show = reader(dialog, controller.signal)
@@ -251,9 +249,13 @@ function playFrame(view: View, delta: number, elapsed: number, dirty: boolean) {
   const animating = revealing()
   if (!arrived && !animating) updateGuide(delta)
   const complete = finale.advance(arrived ? 0 : delta, progress.roomLit, reducedMotion.matches)
-  view.remember(progress.readIds)
-  view.draw(motion.position, finale.progress, reducedMotion.matches ? 0 : elapsed)
-  if (changed || dirty || arrived || animating) {
+  const redraw = changed || dirty || arrived || animating
+  // A still preview needs the hint clock, but no repeated WebGL render.
+  if (redraw || !reducedMotion.matches) {
+    view.remember(progress.readIds)
+    view.draw(motion.position, finale.progress, reducedMotion.matches ? 0 : elapsed)
+  }
+  if (redraw) {
     updateActions()
     positionPins(view)
   }
@@ -331,8 +333,6 @@ function start(view: View) {
   }
 }
 
-sky()
-document.querySelector('#dedication')!.textContent = 'Gửi ' + card.recipient + '  ✦  Từ ' + card.sender
 quick.addEventListener(
   'click',
   () => {
@@ -403,4 +403,12 @@ async function init() {
   }
 }
 
-void init()
+export function play(value: Card) {
+  card = value
+  session = createSession(card)
+  progress = session.progress
+  active.push(...card.messages.map((item) => item.id))
+  document.querySelector('#dedication')!.textContent = 'Gửi ' + card.recipient + '  ✦  Từ ' + card.sender
+  document.body.classList.remove('boot')
+  void init()
+}

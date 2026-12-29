@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Halloween E-card
 
-**Đã hoàn tất Phase 5. Tiếp theo là 6.1, chọn cách lưu và chia sẻ thiệp.** Phòng [Gothic Moonlight v01](art/references/README.md) và ngoại cảnh [Đảo bay v01](art/references/island-v01/README.md) dùng ba [model GLB](art/models/README.md).
+**Đã hoàn tất Phase 6. Tiếp theo là Phase 7, kiểm thử trên thiết bị thật và chuẩn bị phát hành.** Phòng [Gothic Moonlight v01](art/references/README.md) và ngoại cảnh [Đảo bay v01](art/references/island-v01/README.md) dùng ba [model GLB](art/models/README.md).
 
 **Mục tiêu bản đầu** — Người gửi gắn 3–6 lời nhắn văn bản vào đồ vật trong một phòng và chia sẻ đường dẫn. Người nhận điều khiển bóng ma, khám phá theo thứ tự tùy ý và mở quà để thắp sáng cả phòng. Ảnh tải lên, ghi âm và phòng bổ sung để sau bản đầu.
 
@@ -111,14 +111,28 @@ Giữ ID và lối đi của Phase 3, hiệu chỉnh vùng va chạm theo kích 
 
 ## Phase 6 — Tạo thiệp và chia sẻ
 
-Có thể làm biểu mẫu sau Phase 2. Tích hợp xem trước sau Phase 5.
+### Quyết định 6.1 trước khi triển khai
 
-- [ ] 6.1 Chọn cách lưu và truyền thiệp theo độ dài nội dung, quyền truy cập, thời hạn lưu và khả năng thu hồi. Ghi quyết định trước khi triển khai liên kết.
-- [ ] 6.2 Tạo biểu mẫu chọn món, nhập lời nhắn, báo lỗi tại từng trường và giữ dữ liệu khi quay lại chỉnh sửa.
-- [ ] 6.3 Dùng cùng màn hình người nhận để xem trước. Tách tiến độ xem thử khỏi lượt mở thiệp thật.
-- [ ] 6.4 Tạo và sao chép đường dẫn. Xử lý liên kết lỗi hoặc hết hạn, tránh ghi nội dung riêng tư vào nhật ký.
+- Giữ triển khai tĩnh trên Vercel. Thiệp văn bản ngắn được kiểm tra bằng `parseCard`, đóng gói với hạn đọc tùy chọn, nén gzip rồi chuyển sang Base64URL. Đường dẫn `/?card=1#…` có dấu hiệu riêng để báo lỗi nếu ứng dụng nhắn tin cắt mất phần sau dấu `#`. Giới hạn liên kết 4.096 ký tự và dữ liệu sau giải nén 16 KiB. Báo lỗi nếu vượt giới hạn, giữ nguyên bản nháp.
+- Phần sau dấu `#` không đi trong yêu cầu HTTP. Ứng dụng không ghi nội dung vào log, cơ sở dữ liệu hay bộ nhớ lưu trữ của trình duyệt. Ai có liên kết đều có thể đọc, sửa hoặc chuyển tiếp. Dữ liệu không được mã hóa bảo mật và có thể nằm trong lịch sử trình duyệt hoặc ứng dụng nhắn tin.
+- Mặc định không hết hạn. Có thể chọn 7 hoặc 30 ngày kể từ khi tạo liên kết. Trình duyệt kiểm tra thời gian khi mở. Hạn đọc chỉ mang tính nhắc nhở, không xóa bản sao hay ngăn sửa dữ liệu. Không thể thu hồi đường dẫn đã gửi. Nếu cần kiểm soát truy cập, thu hồi hoặc nội dung dài, cần dịch vụ lưu thiệp theo mã định danh.
+- Xem trước dùng chính đường dẫn nhận thiệp trong khung riêng. Mỗi lần mở tạo phiên đọc mới. Bản nháp nằm trong biểu mẫu cho đến khi rời trang hoặc tải lại.
+
+### Công việc
+
+- [x] 6.1 Chọn cách lưu và truyền thiệp theo độ dài nội dung, quyền truy cập, thời hạn lưu và khả năng thu hồi. Ghi quyết định trước khi triển khai liên kết.
+- [x] 6.2 Tạo biểu mẫu chọn món, nhập lời nhắn, báo lỗi tại từng trường và giữ dữ liệu khi quay lại chỉnh sửa.
+- [x] 6.3 Dùng cùng màn hình người nhận để xem trước. Tách tiến độ xem thử khỏi lượt mở thiệp thật.
+- [x] 6.4 Tạo và sao chép đường dẫn. Xử lý liên kết lỗi hoặc hết hạn, tránh ghi nội dung riêng tư vào nhật ký.
 
 **Hoàn tất khi** mở liên kết trên thiết bị khác cho đúng tên, đúng lời nhắn và tiến độ ban đầu bằng 0.
+
+### Kết quả kiểm tra 6.1–6.4
+
+- `npm test` đạt 90/90 và `npm run build` thành công. Kiểm tra giới hạn dữ liệu giải nén, ký tự tiếng Việt, emoji, thời hạn, đường dẫn hỏng và tiến độ phiên mới.
+- Trên Chromium với Vite preview, tạo thiệp [3 món ở 1240×810](art/renders/phase-6-create.jpg) và [6 món ở 390×844](art/renders/phase-6-messages.jpg). Thử lỗi từng trường, bỏ chọn rồi chọn lại, quay lại sửa và thử trang hẹp 320 px. Thử sao chép thành công và sao chép thủ công khi trình duyệt chặn.
+- Đọc một món trong bản xem trước rồi mở liên kết ở ngữ cảnh trình duyệt độc lập với kích thước màn hình khác. Đúng hai tên, từng lời nhắn, lời chúc và tiến độ 0/3 hoặc 0/6. Đã thử bản HTML, thiệp 4 món, đổi liên kết trong cùng tab, link thiếu dữ liệu và hết hạn. Kiểm tra lại mở quà và đọc lại ở thiệp mẫu 3 và 6 món.
+- Theo Performance API, trang soạn tải khoảng 315 kB khi chưa có cache, gồm ảnh đảo bay dựng từ GLB của dự án. Chỉ khi xem trước mới cần cảnh 3D. Trang mẫu 3D tải khoảng 1,21 MB. Kiểm tra tự động dùng SwiftShader trên máy đám mây. Thử chuyển liên kết qua ứng dụng nhắn tin và mở trên điện thoại thật thuộc Phase 7.
 
 ## Phase 7 — Kiểm thử và phát hành
 

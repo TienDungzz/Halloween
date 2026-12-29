@@ -4,7 +4,7 @@ Theo dõi tiến độ trong [kế hoạch triển khai theo giai đoạn](imple
 
 **Tên ý tưởng đề xuất:** A Little Haunted Home
 
-**Bản chơi thử sau Phase 5** — Bạn có thể khám phá phòng Gothic Moonlight bằng bóng ma hoặc chọn **Đọc nhanh** ngay trên đảo bay. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md). Trình soạn thiệp và chia sẻ liên kết thuộc Phase 6.
+**Bản thử sau Phase 6** — Chọn **Tạo thiệp** trên đảo bay để soạn thiệp riêng. Người nhận có thể khám phá phòng Gothic Moonlight bằng bóng ma hoặc chọn **Đọc nhanh**. Cảnh “Bước vào nhà” theo bóng ma từ [đảo bay](art/references/island-v01/README.md) qua cửa chính rồi chuyển sang góc nhìn từ trên cao. Xem [thông số ba model GLB](art/models/README.md).
 
 Người gửi giấu những lời nhắn dành cho người thân trong một căn nhà Halloween. Người nhận mở đường dẫn, hóa thân thành một bóng ma nhỏ và tự tìm đến từng món đồ. Chỉ một vùng quanh bóng ma được chiếu sáng. **Khi người nhận đọc đủ lời nhắn và mở quà, cả căn nhà mới hiện rõ.**
 
@@ -89,6 +89,24 @@ Dùng Node.js 24 và npm. Tại thư mục gốc, chạy `npm ci` để cài the
 - `npm run typecheck` kiểm tra kiểu TypeScript.
 - `npm run build` kiểm tra kiểu và tạo bản phát hành trong `dist/`.
 - `npm run preview` phục vụ bản vừa build để kiểm tra cục bộ.
+
+## Tạo và gửi thiệp
+
+1. Chọn **Tạo thiệp** trên trang mẫu hoặc mở `/?mode=create`. Nhập tên người nhận, tên người gửi và lời mở đầu.
+2. Chọn 3–6 món và viết lời nhắn. Mặc định có phong thư, cuốn sách và nến. Bỏ chọn rồi chọn lại một món vẫn giữ nội dung trong lần soạn này. Chỉ các món đang chọn mới xuất hiện trong thiệp gửi đi.
+3. Viết lời chúc cuối và chọn thời hạn đọc. Dùng **Xem trước** để thử khám phá rồi chọn **Sửa thiệp** để quay lại. Mỗi lượt xem trước và mỗi lần mở liên kết đều bắt đầu từ 0. Tải lại hoặc rời trang soạn có thể làm mất bản nháp.
+4. Chọn **Tạo liên kết** → **Sao chép liên kết** rồi gửi qua ứng dụng bạn dùng. Khi trình duyệt chặn sao chép, hãy sao chép thủ công phần đã chọn. Gửi trọn đường dẫn gồm cả phần sau dấu `#`. Khi chỉnh sửa, bạn cần tạo và gửi liên kết mới.
+
+![Soạn thiệp Halloween](art/renders/phase-6-create.jpg)
+
+Xem [màn hình chọn sáu món trên điện thoại mô phỏng](art/renders/phase-6-messages.jpg).
+
+### Nội dung và quyền riêng tư
+
+- **Ai có liên kết đều đọc được.** Trình duyệt nén nội dung vào phần sau dấu `#`. Phần này không đi trong yêu cầu HTTP đến Vercel. Thiệp không được mã hóa bảo mật và người khác có thể chuyển tiếp, lưu hoặc sửa nội dung. Tránh đưa thông tin nhạy cảm vào thiệp.
+- **Không thể thu hồi bản đã gửi.** Mặc định thiệp không hết hạn. Nếu chọn 7 hoặc 30 ngày, thời gian tính từ khi tạo liên kết. Trình duyệt kiểm tra hạn khi mở theo đồng hồ thiết bị. Bản sao đã lưu vẫn tồn tại.
+- Mỗi tên tối đa 40 ký tự, lời mở đầu và từng lời nhắn 240, lời chúc cuối 400. Bộ đếm dùng đơn vị UTF-16 nên một số emoji chiếm nhiều đơn vị. Tối đa 4.096 ký tự cho cả liên kết. Nếu vượt giới hạn, hãy rút ngắn nội dung.
+- Chạy trên Vercel với cấu hình Vite tĩnh hiện tại. Dùng trình duyệt hỗ trợ `CompressionStream` và `DecompressionStream` với gzip. Nếu chỉ cần văn bản, thêm `&mode=read` ngay trước dấu `#` trong đường dẫn `/?card=1#…`.
 
 ## Chơi thử Gothic Moonlight
 

@@ -1,0 +1,68 @@
+<main class="studio">
+  <aside>
+    <img class="cottage" alt="" />
+    <div class="inscription">
+      <span aria-hidden="true">✦</span>
+      <p id="personal">Một đêm Halloween ấm áp</p>
+      <span aria-hidden="true">✦</span>
+    </div>
+  </aside>
+  <form id="composer" novalidate autocomplete="off">
+    <ol aria-label="Các bước tạo thiệp">
+      <li>Lời mở đầu</li>
+      <li>Giấu lời nhắn</li>
+      <li>Hộp quà</li>
+    </ol>
+    <section>
+      <h2 tabindex="-1">Viết thiệp Halloween</h2>
+      <p>Ai sẽ theo bóng ma nhỏ bước vào căn nhà này?</p>
+      <div class="pair">
+        <label>Gửi đến<input id="recipient" placeholder="Tên người nhận" required /></label>
+        <label>Từ<input id="sender" placeholder="Tên của bạn" required /></label>
+      </div>
+      <label>Lời mở đầu
+        <textarea id="greeting" rows="4" required placeholder="Có vài điều tớ giấu trong căn phòng này. Cậu tìm thử nhé!"></textarea>
+      </label>
+    </section>
+    <section hidden>
+      <h2 tabindex="-1">Giấu lời nhắn</h2>
+      <p>Chọn từ 3 đến 6 món. Người nhận có thể mở theo bất kỳ thứ tự nào.</p>
+      <div id="items" role="group" aria-label="Chọn đồ vật" aria-describedby="selection"></div>
+      <p id="selection" role="status"></p>
+      <div id="messages"></div>
+    </section>
+    <section hidden>
+      <h2 tabindex="-1">Lời chúc trong hộp quà</h2>
+      <p>Khi người nhận tìm đủ lời nhắn và mở quà, cả phòng sẽ sáng lên.</p>
+      <label>Lời chúc cuối
+        <textarea id="finalWish" rows="4" required placeholder="Chúc cậu một Halloween thật ấm áp…"></textarea>
+      </label>
+      <label>Thời hạn đọc
+        <select id="days">
+          <option value="0">Không hết hạn</option>
+          <option value="7">7 ngày</option>
+          <option value="30">30 ngày</option>
+        </select>
+      </label>
+      <p class="privacy">Ai có liên kết đều đọc được thiệp. Bạn không thể thu hồi liên kết đã gửi. Thời hạn chỉ được kiểm tra trên thiết bị người đọc.</p>
+    </section>
+    <p id="failure" role="alert"></p>
+    <div class="commands">
+      <button id="back" type="button" hidden>← Quay lại</button>
+      <button id="preview" type="button" hidden>Xem trước</button>
+      <button id="next" type="submit" class="gold">Tiếp theo →</button>
+    </div>
+  </form>
+</main>
+<dialog id="trial" aria-label="Xem trước thiệp">
+  <div><span>Xem trước</span><button type="button">← Sửa thiệp</button></div>
+</dialog>
+<dialog id="share" aria-labelledby="ready">
+  <div aria-hidden="true" class="star">✦</div>
+  <h2 id="ready">Thiệp đã sẵn sàng</h2>
+  <p id="validity"></p>
+  <input id="link" readonly aria-label="Liên kết thiệp" />
+  <p id="copied" role="status"></p>
+  <button id="copy" class="gold" type="button">Sao chép liên kết</button>
+  <button id="edit" type="button">Sửa thiệp</button>
+</dialog>
